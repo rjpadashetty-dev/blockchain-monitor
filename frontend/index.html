@@ -689,6 +689,9 @@ tr:hover td { background:#f4f8f5; }
         <select id="history-type" onchange="loadHistory(1)" style="padding:8px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:12px"><option value="">All types</option><option value="transfer">Transfer</option><option value="deposit">Deposit</option><option value="withdrawal">Withdrawal</option></select>
         <select id="history-status" onchange="loadHistory(1)" style="padding:8px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:12px"><option value="">All statuses</option><option value="confirmed">Confirmed</option><option value="flagged">Flagged</option><option value="pending">Pending</option></select>
         <select id="history-risk" onchange="loadHistory(1)" style="padding:8px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:12px"><option value="">All risk levels</option><option value="low">Low risk</option><option value="medium">Medium risk</option><option value="high">High risk</option></select>
+        <input id="history-from" type="date" title="Period start date" onchange="loadHistory(1)" style="padding:8px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:12px">
+        <span class="mono">to</span>
+        <input id="history-to" type="date" title="Period end date" onchange="loadHistory(1)" style="padding:8px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:12px">
         <button class="btn btn-ghost" onclick="clearHistoryFilters()" style="font-size:12px">Clear</button>
       </div>
       <div class="table-wrap">
@@ -788,6 +791,10 @@ tr:hover td { background:#f4f8f5; }
         <input id="tx-search" placeholder="Search user or amount" oninput="loadAllTx()" style="width:180px">
         <select id="tx-filter-type" onchange="loadAllTx()"><option value="">All types</option><option value="transfer">Transfer</option><option value="deposit">Deposit</option><option value="withdrawal">Withdrawal</option></select>
         <select id="tx-filter-status" onchange="loadAllTx()"><option value="">All statuses</option><option value="confirmed">Confirmed</option><option value="flagged">Flagged</option></select>
+        <span class="filter-divider"></span>
+        <input id="tx-filter-from" type="date" title="Period start date" onchange="loadAllTx()">
+        <span class="mono">to</span>
+        <input id="tx-filter-to" type="date" title="Period end date" onchange="loadAllTx()">
         <button class="btn btn-ghost" onclick="clearAdminTxFilters()" style="height:34px;font-size:12px">Clear</button>
       </div>
       <div class="table-wrap">
@@ -1471,8 +1478,16 @@ async function doTransfer() {
 }
 
 // ─────────────────── HISTORY ──────────────────────────────
+function matchesPeriod(timestamp, fromDate, toDate) {
+  if (!fromDate && !toDate) return true;
+  const value = new Date(timestamp);
+  if (Number.isNaN(value.getTime())) return false;
+  const isoDate = value.toISOString().slice(0, 10);
+  return (!fromDate || isoDate >= fromDate) && (!toDate || isoDate <= toDate);
+}
+
 function clearHistoryFilters() {
-  ['history-search'].forEach(id => { const element = document.getElementById(id); if (element) element.value = ''; });
+  ['history-search', 'history-from', 'history-to'].forEach(id => { const element = document.getElementById(id); if (element) element.value = ''; });
   ['history-type', 'history-status', 'history-risk'].forEach(id => { const element = document.getElementById(id); if (element) element.value = ''; });
   loadHistory(1);
 }
@@ -1492,11 +1507,13 @@ async function loadHistory(page=1) {
   const type = document.getElementById('history-type')?.value || '';
   const status = document.getElementById('history-status')?.value || '';
   const risk = document.getElementById('history-risk')?.value || '';
+  const fromDate = document.getElementById('history-from')?.value || '';
+  const toDate = document.getElementById('history-to')?.value || '';
   const filteredTxs = myTxs.filter(tx => {
     const score = tx.suspicionScore || 0;
     const riskLevel = score > 0.7 ? 'high' : score > 0.4 ? 'medium' : 'low';
     const party = `${tx.toName || tx.toUsername || ''} ${tx.fromName || tx.fromUsername || ''} ${tx.amount}`.toLowerCase();
-    return (!search || party.includes(search)) && (!type || (tx.transactionType || 'transfer') === type) && (!status || tx.status === status) && (!risk || riskLevel === risk);
+    return (!search || party.includes(search)) && (!type || (tx.transactionType || 'transfer') === type) && (!status || tx.status === status) && (!risk || riskLevel === risk) && matchesPeriod(tx.timestamp, fromDate, toDate);
   });
   document.getElementById('tx-count').textContent = `${filteredTxs.length} of ${myTxs.length} total`;
 
@@ -1731,6 +1748,8 @@ async function loadAllTx(page=1) {
   const status = document.getElementById('tx-filter-status')?.value;
   const transactionType = document.getElementById('tx-filter-type')?.value;
   const search = document.getElementById('tx-search')?.value.trim();
+  const fromDate = document.getElementById('tx-filter-from')?.value || '';
+  const toDate = document.getElementById('tx-filter-to')?.value || '';
   let txs = [];
   if (DEMO_MODE) {
     txs = getMockAllTx();
@@ -1743,6 +1762,7 @@ async function loadAllTx(page=1) {
   if (status && DEMO_MODE) txs = txs.filter(t=>t.status === status);
   if (transactionType && DEMO_MODE) txs = txs.filter(t => (t.transactionType || 'transfer') === transactionType);
   if (search && DEMO_MODE) txs = txs.filter(t => `${t.fromName} ${t.toName} ${t.amount}`.toLowerCase().includes(search.toLowerCase()));
+  txs = txs.filter(t => matchesPeriod(t.timestamp, fromDate, toDate));
 
   document.getElementById('admin-tx-tbody').innerHTML = txs.map(tx=>`
     <tr>
@@ -1763,7 +1783,7 @@ async function loadAllTx(page=1) {
 }
 
 function clearAdminTxFilters() {
-  ['tx-search'].forEach(id => { const element = document.getElementById(id); if (element) element.value = ''; });
+  ['tx-search', 'tx-filter-from', 'tx-filter-to'].forEach(id => { const element = document.getElementById(id); if (element) element.value = ''; });
   ['tx-filter-type', 'tx-filter-status'].forEach(id => { const element = document.getElementById(id); if (element) element.value = ''; });
   loadAllTx(1);
 }
