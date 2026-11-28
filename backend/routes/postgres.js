@@ -1,4 +1,6 @@
 const express = require('express');
+const fs = require('fs');
+const path = require('path');
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const database = require('../utils/database');
@@ -105,6 +107,73 @@ router.get('/admin/users', requireUser, requireAdmin, async (req, res) => {
   const search = req.query.search ? `%${req.query.search.toLowerCase()}%` : null;
   const result = await database.query(`SELECT * FROM users WHERE ($1::text IS NULL OR LOWER(username) LIKE $1 OR LOWER(full_name) LIKE $1 OR LOWER(email) LIKE $1 OR LOWER(user_code) LIKE $1) ORDER BY created_at DESC`, [search]);
   res.json(result.rows.map(safeUser));
+});
+
+router.post('/admin/reseed-synthetic-dataset', requireUser, requireAdmin, async (req, res) => {
+  const snapshotPath = path.join(__dirname, '..', 'db.json');
+  if (!fs.existsSync(snapshotPath)) return res.status(404).json({ error: 'Synthetic dataset snapshot not found' });
+
+  const snapshot = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
+  const users = snapshot.users || [];
+  const transactions = snapshot.transactions || [];
+  const alerts = snapshot.alerts || [];
+  const pool = database.getPool();
+  if (!pool) return res.status(400).json({ error: 'PostgreSQL is not configured' });
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('DELETE FROM alerts');
+    await client.query('DELETE FROM transactions');
+
+    for (const user of users) {
+      await client.query(`INSERT INTO users
+        (id, username, email, password, role, full_name, first_name, surname, gender, wallet_address, user_code, balance, status, created_at, last_login, phone, department, transfer_blocked, daily_limit, monthly_limit)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)
+        ON CONFLICT (id) DO UPDATE SET username=EXCLUDED.username,email=EXCLUDED.email,password=EXCLUDED.password,role=EXCLUDED.role,
+          full_name=EXCLUDED.full_name,first_name=EXCLUDED.first_name,surname=EXCLUDED.surname,gender=EXCLUDED.gender,
+          wallet_address=EXCLUDED.wallet_address,user_code=EXCLUDED.user_code,balance=EXCLUDED.balance,status=EXCLUDED.status,
+          created_at=EXCLUDED.created_at,last_login=EXCLUDED.last_login,phone=EXCLUDED.phone,department=EXCLUDED.department,
+          transfer_blocked=EXCLUDED.transfer_blocked,daily_limit=EXCLUDED.daily_limit,monthly_limit=EXCLUDED.monthly_limit`,
+        [user.id, user.username, user.email, user.password, user.role, user.fullName,
+          user.firstName || String(user.fullName || user.username).split(/\s+/)[0], user.surname || '', user.gender || '',
+          user.walletAddress, user.userCode || `${user.username}-${user.id.slice(-6)}`, user.balance || 0,
+          user.status || 'active', user.createdAt || new Date(), user.lastLogin || null, user.phone || '',
+          user.department || '', Boolean(user.transferBlocked), user.transferLimits?.daily ?? null, user.transferLimits?.monthly ?? null]);
+    }
+
+    for (const transaction of transactions) {
+      await client.query(`INSERT INTO transactions
+        (id, tx_hash, from_user_id, to_user_id, from_address, to_address, amount, fee, status, block_number,
+         timestamp, note, suspicion_score, suspicious, suspicion_reasons, severity, chain, transaction_type)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,'internal',$17)
+        ON CONFLICT (id) DO NOTHING`,
+        [transaction.id, transaction.txHash || `seed-${transaction.id}`, transaction.fromUserId, transaction.toUserId,
+          transaction.fromAddress || '', transaction.toAddress || '', transaction.amount || 0, transaction.fee || 0,
+          transaction.status || 'confirmed', transaction.blockNumber || null, transaction.timestamp || new Date(),
+          transaction.note || '', transaction.suspicionScore || 0, Boolean(transaction.suspicious),
+          JSON.stringify(transaction.suspicionReasons || []), transaction.severity || 'low', transaction.transactionType || 'transfer']);
+    }
+
+    for (const alert of alerts) {
+      await client.query(`INSERT INTO alerts
+        (id,type,severity,transaction_id,user_id,message,timestamp,resolved,resolved_by,resolved_at)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+        ON CONFLICT (id) DO NOTHING`,
+        [alert.id, alert.type || 'suspicious_transaction', alert.severity || 'high', alert.transactionId || null,
+          alert.userId || null, alert.message || '', alert.timestamp || new Date(), Boolean(alert.resolved),
+          alert.resolvedBy || null, alert.resolvedAt || null]);
+    }
+
+    await client.query('COMMIT');
+    await recordAudit({ actor: req.user, action: 'dataset.synthetic.reseed', entityType: 'dataset', entityId: 'synthetic-patterned-dataset', metadata: { users: users.length, transactions: transactions.length, alerts: alerts.length }, req });
+    res.json({ success: true, users: users.length, transactions: transactions.length, alerts: alerts.length });
+  } catch (error) {
+    await client.query('ROLLBACK');
+    res.status(500).json({ error: error.message || 'Synthetic dataset reseed failed' });
+  } finally {
+    client.release();
+  }
 });
 
 router.post('/admin/users', requireUser, requireAdmin, async (req, res) => {
