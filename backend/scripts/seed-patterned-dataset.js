@@ -5,7 +5,7 @@ require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 const file = path.join(__dirname, '..', 'db.json');
 const data = JSON.parse(fs.readFileSync(file, 'utf8'));
 const password = '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi';
-const endDate = new Date('2026-08-23T18:00:00.000Z');
+const endDate = new Date('2026-11-28T18:00:00.000Z');
 const startDate = new Date('2026-05-01T09:00:00.000Z');
 
 const existing = data.users.filter(user => user.role === 'admin' || ['junaid', 'rajesh', 'sharanagouda', 'sainath'].includes(user.username));
@@ -95,6 +95,43 @@ tx('user-008', 'user-007', 14999, iso('2026-06-26', 3, 42), 'transfer', true, 'U
 tx('user-008', 'user-007', 27500, iso('2026-08-18', 2, 8), 'transfer', true, 'Unexpected large transfer');
 tx('user-003', 'user-008', 33333, iso('2026-07-27', 23, 55), 'transfer', true, 'Unusual round-number transfer');
 tx('user-005', 'user-008', 12000, iso('2026-08-22', 1, 12), 'transfer', true, 'Unexpected recipient activity');
+
+// August 25 through November 28: continue the existing recurring profile patterns.
+[9, 10, 11].forEach(month => {
+  tx(admin.id, 'user-004', 48000, dateInMonth(month, 1, 9), 'deposit', false, 'Monthly salary credit');
+  tx('user-004', 'user-006', 6500, dateInMonth(month, 5, 18), 'transfer', false, 'Education support');
+  tx(admin.id, 'user-012', 62000, dateInMonth(month, 1, 8), 'deposit', false, 'Monthly salary credit');
+  tx(admin.id, 'user-003', 8000 + month * 50, dateInMonth(month, 3, 9), 'deposit', false, 'Monthly account funding');
+  tx(admin.id, 'user-93b78ac3', 7000 + month * 100, dateInMonth(month, 14, 11), 'deposit', false, 'Monthly account funding');
+  tx(admin.id, 'user-009', 54000 + (month - 9) * 4000, dateInMonth(month, 15, 8), 'deposit', false, 'Monthly salary credit');
+});
+
+// Continue weekly allowances and reciprocal small transfers.
+[9, 10, 11].forEach(month => {
+  [3, 10, 17, 24].forEach(day => {
+    if (day <= 28) tx(admin.id, 'user-011', 10000, dateInMonth(month, day, 9), 'deposit', false, 'Weekly allowance');
+  });
+  [7, 14, 21, 28].forEach(day => {
+    if (day <= 28) tx('user-006', 'user-011', 1000 + month * 15 + day, dateInMonth(month, day, 19), 'transfer', false, 'Weekly transfer');
+  });
+});
+
+// Deepak keeps occasional consulting activity after August 25.
+[['2026-09-16', 15500], ['2026-10-17', 11000], ['2026-11-18', 18000]].forEach(([day, amount]) => tx('user-012', 'user-004', amount, iso(day, 14), 'transfer', false, 'Consulting payment'));
+
+// Junaid remains blocked to scheduled withdrawals.
+[['2026-09-12', 2600], ['2026-10-12', 2100], ['2026-11-12', 2800]].forEach(([day, amount]) => tx('user-001', admin.id, amount, iso(day, 12), 'withdrawal', false, 'Scheduled withdrawal'));
+
+// Rajesh continues increasing month-end finance transfers.
+[['2026-09-28', 19000], ['2026-10-28', 21500], ['2026-11-28', 24000]].forEach(([day, amount]) => tx('user-002', 'user-003', amount, iso(day, 16), 'transfer', false, 'Month-end finance transfer'));
+
+// Rohit continues high-value business settlements at varied times.
+[['2026-09-08', 205000, 'user-009'], ['2026-09-24', 285000, 'user-004'], ['2026-10-11', 240000, 'user-009'], ['2026-10-27', 350000, 'user-004'], ['2026-11-09', 195000, 'user-009'], ['2026-11-25', 275000, 'user-004']].forEach(([day, amount, recipient], index) => tx('user-007', recipient, amount, iso(day, [7, 21, 13, 2, 16, 23][index], 15), 'transfer', amount >= 250000, 'Business settlement'));
+
+// Continue Ananya's unexpected activity but keep it clearly synthetic.
+tx('user-008', 'user-007', 19000, iso('2026-09-19', 2, 30), 'transfer', true, 'Unexpected overnight transfer');
+tx('user-008', 'user-007', 42000, iso('2026-10-23', 3, 15), 'transfer', true, 'Unexpected large transfer');
+tx('user-005', 'user-008', 13500, iso('2026-11-21', 1, 8), 'transfer', true, 'Unexpected recipient activity');
 
 // Keep balances compatible with the generated history while preserving existing account identity.
 const balances = { 'user-001': 24203.23, 'user-002': 218919, 'user-003': 73959.2798, 'user-93b78ac3': 20090.1, 'user-004': 181500, 'user-005': 25100, 'user-006': 46950, 'user-007': 903000, 'user-008': 9500, 'user-009': 152000, 'user-010': 31200, 'user-011': 68500, 'user-012': 212000 };
