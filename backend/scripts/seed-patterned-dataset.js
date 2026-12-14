@@ -15,41 +15,196 @@ if (regularUsers.length < 10 || activeUsers.length < 10) {
 }
 
 const now = new Date();
-const activeIndexById = Object.fromEntries(activeUsers.map((user, index) => [user.id, index]));
-const scenarios = {
-  safeAmounts: [500, 750, 1000, 1200, 600, 850, 1100, 650, 900, 1300],
-  safeRecipientOffset: 5,
-  flaggedAmount: 10000,
-  flaggedRecipientOffset: 7
+const istOffsetMinutes = 330;
+const localNow = new Date(now.getTime() + istOffsetMinutes * 60 * 1000);
+const localToday = localNow.toISOString().slice(0, 10);
+const startDate = new Date(Date.UTC(2026, 4, 1));
+const endDate = new Date(`${localToday}T00:00:00.000Z`);
+
+if (endDate < startDate) {
+  throw new Error('The system date is earlier than the requested 1 May 2026 start date.');
+}
+
+let randomState = 0x5eed1234;
+function random() {
+  randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0;
+  return randomState / 0x100000000;
+}
+
+function randomInt(min, max) {
+  return min + Math.floor(random() * (max - min + 1));
+}
+
+function choose(items) {
+  return items[Math.floor(random() * items.length)];
+}
+
+function shuffled(items) {
+  const result = items.slice();
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(random() * (index + 1));
+    [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
+  }
+  return result;
+}
+
+const demoPairs = [
+  { sender: 'rajesh', safeTo: 'neha', safeAmount: 850, flaggedTo: 'ananya', flaggedAmount: 22600 },
+  { sender: 'sharanagouda', safeTo: 'rohit', safeAmount: 1120, flaggedTo: 'vikram', flaggedAmount: 28600 },
+  { sender: 'sainath', safeTo: 'ananya', safeAmount: 1450, flaggedTo: 'kavya', flaggedAmount: 33750 },
+  { sender: 'priya', safeTo: 'vikram', safeAmount: 680, flaggedTo: 'arjun', flaggedAmount: 24100 },
+  { sender: 'amit', safeTo: 'kavya', safeAmount: 2100, flaggedTo: 'deepak', flaggedAmount: 38400 },
+  { sender: 'neha', safeTo: 'arjun', safeAmount: 975, flaggedTo: 'rajesh', flaggedAmount: 26000 },
+  { sender: 'rohit', safeTo: 'deepak', safeAmount: 1650, flaggedTo: 'sharanagouda', flaggedAmount: 31800 },
+  { sender: 'ananya', safeTo: 'rajesh', safeAmount: 1250, flaggedTo: 'sainath', flaggedAmount: 26950 },
+  { sender: 'vikram', safeTo: 'sharanagouda', safeAmount: 780, flaggedTo: 'priya', flaggedAmount: 42100 },
+  { sender: 'kavya', safeTo: 'sainath', safeAmount: 1920, flaggedTo: 'amit', flaggedAmount: 30000 }
+];
+
+const demoPairBySender = new Map(demoPairs.map(pair => [pair.sender, pair]));
+const userByUsername = new Map(data.users.map(user => [user.username.toLowerCase(), user]));
+const profileByUsername = {
+  junaid: { monthlyRate: 3, spendingScale: 0.78 },
+  rajesh: { monthlyRate: 8, spendingScale: 1.02 },
+  sharanagouda: { monthlyRate: 6, spendingScale: 0.92 },
+  sainath: { monthlyRate: 11, spendingScale: 1.18 },
+  priya: { monthlyRate: 4, spendingScale: 0.82 },
+  amit: { monthlyRate: 7, spendingScale: 1.12 },
+  neha: { monthlyRate: 12, spendingScale: 1.28 },
+  rohit: { monthlyRate: 6, spendingScale: 0.96 },
+  ananya: { monthlyRate: 9, spendingScale: 1.08 },
+  vikram: { monthlyRate: 4, spendingScale: 0.86 },
+  kavya: { monthlyRate: 13, spendingScale: 1.24 },
+  arjun: { monthlyRate: 5, spendingScale: 0.9 },
+  deepak: { monthlyRate: 8, spendingScale: 1.15 }
 };
+const missingUsers = demoPairs.flatMap(pair => [pair.sender, pair.safeTo, pair.flaggedTo])
+  .filter(username => !userByUsername.has(username));
+
+if (missingUsers.length) {
+  throw new Error(`Demo scenario usernames not found: ${Array.from(new Set(missingUsers)).join(', ')}`);
+}
+
+const routineNotes = [
+  'Groceries and household supplies',
+  'Shared utility bill',
+  'Dinner split',
+  'Travel expenses',
+  'Shopping contribution',
+  'Fuel expenses',
+  'Medical expense',
+  'School or course fees',
+  'Household contribution',
+  'Personal transfer',
+  'Mobile and internet bill',
+  'Subscription payment'
+];
+const timeBands = [
+  { min: 7, max: 10, weight: 18 },
+  { min: 11, max: 14, weight: 27 },
+  { min: 15, max: 17, weight: 20 },
+  { min: 18, max: 21, weight: 27 },
+  { min: 22, max: 23, weight: 6 },
+  { min: 0, max: 5, weight: 2 }
+];
+const historicalFlagAmounts = [21800, 26350, 33750, 24100, 38400, 22750, 31800, 26950, 42100, 29750];
+const historicalFlagHours = [2, 10, 14, 20, 23, 9, 16, 1, 18, 22];
+const historicalFlagTimes = [];
+const dayMs = 24 * 60 * 60 * 1000;
+
+function randomTime() {
+  let roll = random() * timeBands.reduce((sum, band) => sum + band.weight, 0);
+  for (const band of timeBands) {
+    roll -= band.weight;
+    if (roll < 0) return { hour: randomInt(band.min, band.max), minute: randomInt(0, 59) };
+  }
+  return { hour: 12, minute: 0 };
+}
+
+function timestampAtLocal(dateKey, hour, minute, second = randomInt(0, 59)) {
+  return new Date(`${dateKey}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:${String(second).padStart(2, '0')}.000+05:30`).toISOString();
+}
+
+function timestampForRoutineDate(dateKey) {
+  let { hour, minute } = randomTime();
+  if (dateKey === localToday) {
+    const currentMinute = localNow.getUTCHours() * 60 + localNow.getUTCMinutes();
+    if (hour * 60 + minute > currentMinute) {
+      const boundedMinute = randomInt(0, Math.max(currentMinute, 0));
+      hour = Math.floor(boundedMinute / 60);
+      minute = boundedMinute % 60;
+    }
+  }
+  return timestampAtLocal(dateKey, hour, minute);
+}
+
+function randomRoutineAmount(user) {
+  const roll = random();
+  let amount;
+  if (roll < 0.56) amount = randomInt(120, 900);
+  else if (roll < 0.88) amount = randomInt(700, 2800);
+  else if (roll < 0.98) amount = randomInt(2500, 7000);
+  else amount = randomInt(7000, 9000);
+  const scale = profileByUsername[user.username.toLowerCase()]?.spendingScale || 1;
+  return Math.max(100, Math.round((amount * scale) / 10) * 10);
+}
+
+function chooseDayOfMonth(year, monthIndex, firstDay, lastDay) {
+  const preferWeekend = random() < 0.24;
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    const day = randomInt(firstDay, lastDay);
+    const weekday = new Date(Date.UTC(year, monthIndex, day)).getUTCDay();
+    const isWeekend = weekday === 0 || weekday === 6;
+    if (isWeekend === preferWeekend) return day;
+  }
+  return randomInt(firstDay, lastDay);
+}
+
+function recipientFavorites(sender) {
+  const pair = demoPairBySender.get(sender.username.toLowerCase());
+  const safeRecipient = pair ? userByUsername.get(pair.safeTo) : null;
+  const excludedRiskRecipient = pair ? pair.flaggedTo : null;
+  const candidates = shuffled(activeUsers.filter(user =>
+    user.id !== sender.id &&
+    user.username.toLowerCase() !== excludedRiskRecipient &&
+    (!safeRecipient || user.id !== safeRecipient.id)
+  ));
+  return [...(safeRecipient ? [safeRecipient] : []), ...candidates.slice(0, 2)];
+}
+
+const favoritesBySender = new Map(regularUsers.map(user => [user.id, recipientFavorites(user)]));
+const recentCutoff = now.getTime() - 30 * dayMs;
+
+function routineRecipient(sender, timestamp) {
+  const pair = demoPairBySender.get(sender.username.toLowerCase());
+  const isRecent = new Date(timestamp).getTime() >= recentCutoff;
+  const eligible = activeUsers.filter(user =>
+    user.id !== sender.id &&
+    !(isRecent && pair && user.username.toLowerCase() === pair.flaggedTo)
+  );
+  const favorites = (favoritesBySender.get(sender.id) || [])
+    .filter(user => eligible.some(candidate => candidate.id === user.id));
+  if (favorites.length && random() < 0.76) return choose(favorites);
+  return choose(eligible.length ? eligible : activeUsers.filter(user => user.id !== sender.id));
+}
 
 regularUsers.forEach((user, index) => {
-  user.balance = 75000 + index * 5000;
-  user.transferLimits = { daily: 25000, monthly: 100000 };
+  const balance = Math.round((55000 + random() * 125000) / 100) * 100;
+  user.balance = balance;
+  user.transferLimits = {
+    daily: 60000 + randomInt(0, 25000),
+    monthly: 300000 + randomInt(0, 200000)
+  };
 });
 
 let sequence = 1;
 const transactions = [];
 const alerts = [];
 
-function isoDate(date, hour, minute = 0, second = 0) {
-  const value = new Date(`${date}T00:00:00.000Z`);
-  value.setUTCHours(hour, minute, second, 0);
-  return value.toISOString();
-}
-
-function userIndexInActiveList(user, fallbackIndex) {
-  return activeIndexById[user.id] === undefined ? fallbackIndex % activeUsers.length : activeIndexById[user.id];
-}
-
-function recipientAtOffset(sender, offset, fallbackIndex) {
-  const senderIndex = userIndexInActiveList(sender, fallbackIndex);
-  return activeUsers[(senderIndex + offset) % activeUsers.length];
-}
-
 function addTransaction({ from, to, amount, timestamp, suspicious = false, score = 0, reasons = [], note = '' }) {
   const id = `demo-tx-${String(sequence++).padStart(4, '0')}`;
   const fee = Number((amount * 0.001).toFixed(4));
+  const severity = suspicious ? (score >= 0.8 ? 'critical' : 'high') : score >= 0.3 ? 'medium' : 'low';
   const transaction = {
     id,
     txHash: `internal-${id}`,
@@ -66,7 +221,7 @@ function addTransaction({ from, to, amount, timestamp, suspicious = false, score
     suspicionScore: score,
     suspicious,
     suspicionReasons: reasons,
-    severity: suspicious ? 'high' : score >= 0.3 ? 'medium' : 'low',
+    severity,
     transactionType: 'transfer',
     chain: 'internal'
   };
@@ -76,7 +231,7 @@ function addTransaction({ from, to, amount, timestamp, suspicious = false, score
     alerts.push({
       id: `demo-alert-${String(alerts.length + 1).padStart(3, '0')}`,
       type: 'suspicious_transaction',
-      severity: transaction.severity,
+      severity,
       transactionId: id,
       userId: from.id,
       message: `Synthetic historical alert: ${reasons.join(', ')}`,
@@ -88,74 +243,90 @@ function addTransaction({ from, to, amount, timestamp, suspicious = false, score
   }
 }
 
-const olderSchedule = [
-  ['2026-05-01', 10], ['2026-05-16', 14],
-  ['2026-06-01', 11], ['2026-06-16', 15],
-  ['2026-07-01', 9], ['2026-07-16', 16],
-  ['2026-08-01', 12], ['2026-08-16', 13],
-  ['2026-09-01', 10], ['2026-09-16', 15],
-  ['2026-10-01', 11], ['2026-10-16', 14],
-  ['2026-11-01', 9]
-];
+const months = [];
+for (let cursor = new Date(Date.UTC(2026, 4, 1)); cursor <= endDate;) {
+  months.push({ year: cursor.getUTCFullYear(), monthIndex: cursor.getUTCMonth() });
+  cursor = new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, 1));
+}
 
-regularUsers.forEach((sender, userIndex) => {
-  olderSchedule.forEach(([date, hour], recordIndex) => {
-    const recipientOffset = 1 + ((userIndex + recordIndex) % 3);
-    const recipient = recipientAtOffset(sender, recipientOffset, userIndex);
-    const amount = 450 + ((userIndex * 127 + recordIndex * 193) % 950);
-    addTransaction({
-      from: sender,
-      to: recipient,
-      amount,
-      timestamp: isoDate(date, hour + (userIndex % 2), (userIndex * 7 + recordIndex * 11) % 60),
-      note: 'Synthetic routine transfer'
-    });
-  });
-});
+regularUsers.forEach(sender => {
+  const profile = profileByUsername[sender.username.toLowerCase()] || { monthlyRate: 5, spendingScale: 1 };
+  for (const month of months) {
+    const daysInMonth = new Date(Date.UTC(month.year, month.monthIndex + 1, 0)).getUTCDate();
+    const lastDay = month.year === endDate.getUTCFullYear() && month.monthIndex === endDate.getUTCMonth()
+      ? endDate.getUTCDate()
+      : daysInMonth;
+    const expectedCount = profile.monthlyRate * (lastDay / daysInMonth);
+    const variance = Math.sqrt(Math.max(expectedCount, 1)) * (random() - 0.5) * 1.8;
+    const count = Math.max(1, Math.round(expectedCount + variance));
 
-const baselineAmounts = [700, 900, 1100, 1300];
-const baselineDaysAgo = [24, 16, 8, 0];
-regularUsers.forEach((sender, userIndex) => {
-  baselineAmounts.forEach((amount, recordIndex) => {
-    let timestamp;
-    if (recordIndex === baselineDaysAgo.length - 1) {
-      timestamp = new Date(now.getTime() - userIndex * 60 * 1000).toISOString();
-    } else {
-      const date = new Date(now);
-      date.setUTCDate(date.getUTCDate() - baselineDaysAgo[recordIndex]);
-      date.setUTCHours(11 + (userIndex % 5), (userIndex * 9 + recordIndex * 13) % 60, 0, 0);
-      timestamp = date.toISOString();
+    for (let index = 0; index < count; index += 1) {
+      const day = chooseDayOfMonth(month.year, month.monthIndex, 1, lastDay);
+      const dateKey = `${month.year}-${String(month.monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const timestamp = timestampForRoutineDate(dateKey);
+      addTransaction({
+        from: sender,
+        to: routineRecipient(sender, timestamp),
+        amount: randomRoutineAmount(sender),
+        timestamp,
+        note: choose(routineNotes)
+      });
     }
-
-    addTransaction({
-      from: sender,
-      to: recipientAtOffset(sender, recordIndex + 1, userIndex),
-      amount,
-      timestamp,
-      note: 'Synthetic regular activity'
-    });
-  });
+  }
 });
 
-const historicalReasons = [
-  'Extremely large amount (>$20,000)',
-  'Unusual transaction hour',
-  'Amount exceeds sender baseline',
-  'New/unfamiliar recipient',
-  'Suspicious round number amount'
-];
+for (const pair of demoPairs) {
+  const sender = userByUsername.get(pair.sender);
+  const safeRecipient = userByUsername.get(pair.safeTo);
+  const recentSafeTransfer = transactions.some(transaction =>
+    transaction.fromUserId === sender.id &&
+    transaction.toUserId === safeRecipient.id &&
+    new Date(transaction.timestamp).getTime() >= recentCutoff
+  );
 
-activeUsers.slice(0, 10).forEach((sender, index) => {
-  const date = `2026-09-${String(5 + index).padStart(2, '0')}`;
+  if (!recentSafeTransfer) {
+    const daysAgo = randomInt(3, 24);
+    const dateKey = new Date(now.getTime() - daysAgo * dayMs + istOffsetMinutes * 60 * 1000).toISOString().slice(0, 10);
+    addTransaction({
+      from: sender,
+      to: safeRecipient,
+      amount: Math.round((pair.safeAmount * (0.85 + random() * 0.3)) / 10) * 10,
+      timestamp: timestampForRoutineDate(dateKey),
+      note: choose(routineNotes)
+    });
+  }
+}
+
+demoPairs.forEach((pair, index) => {
+  const sender = userByUsername.get(pair.sender);
+  const riskRecipient = userByUsername.get(pair.flaggedTo);
+  const monthIndex = 4 + (index % 6);
+  const year = 2026;
+  const day = randomInt(4, 26);
+  const hour = historicalFlagHours[index];
+  const minute = randomInt(0, 59);
+  const dateKey = `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const timestamp = timestampAtLocal(dateKey, hour, minute);
+  const amount = historicalFlagAmounts[index];
+  const reasons = [
+    'Extremely large amount (>$20,000)',
+    `Amount exceeds sender baseline by ${randomInt(420, 1150)}%`,
+    'New/unfamiliar recipient'
+  ];
+
+  if (hour <= 5 || hour >= 22) reasons.push('Unusual transaction hour');
+  if (amount % 10000 === 0 || amount % 1000 === 0) reasons.push('Suspicious round number amount');
+
+  const score = Number((0.59 + random() * 0.29).toFixed(2));
   addTransaction({
     from: sender,
-    to: recipientAtOffset(sender, 6, index),
-    amount: 20000,
-    timestamp: isoDate(date, 2 + (index % 3), 15 + index),
+    to: riskRecipient,
+    amount,
+    timestamp,
     suspicious: true,
-    score: 0.76,
-    reasons: historicalReasons,
-    note: 'Synthetic historical high-risk example'
+    score,
+    reasons,
+    note: 'High-value transfer flagged for review'
   });
 });
 
@@ -163,15 +334,41 @@ data.transactions = transactions.sort((a, b) => new Date(b.timestamp) - new Date
 data.alerts = alerts;
 data.helpRequests = data.helpRequests || [];
 data.systemLogs = data.systemLogs || [];
-
 fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
 
+const { analyzeTransaction } = require('../ml/anomalyDetector');
+const daytimeTimestamp = timestampAtLocal(localToday, 12, 30, 0);
+const demoResults = demoPairs.map(pair => {
+  const sender = userByUsername.get(pair.sender);
+  const safeRecipient = userByUsername.get(pair.safeTo);
+  const flaggedRecipient = userByUsername.get(pair.flaggedTo);
+  return {
+    pair,
+    safe: analyzeTransaction({ fromUserId: sender.id, toUserId: safeRecipient.id, amount: pair.safeAmount, timestamp: daytimeTimestamp }),
+    flagged: analyzeTransaction({ fromUserId: sender.id, toUserId: flaggedRecipient.id, amount: pair.flaggedAmount, timestamp: daytimeTimestamp })
+  };
+});
+
+const failedSafe = demoResults.filter(result => result.safe.suspicious);
+const failedFlagged = demoResults.filter(result => !result.flagged.suspicious);
+if (failedSafe.length || failedFlagged.length) {
+  throw new Error(`Demo detector validation failed: ${failedSafe.length} safe case(s) flagged, ${failedFlagged.length} flagged case(s) not flagged.`);
+}
+
+const routineTransactions = transactions.filter(transaction => !transaction.suspicious);
+const sortedAmounts = routineTransactions.map(transaction => transaction.amount).sort((a, b) => a - b);
+const median = sortedAmounts[Math.floor((sortedAmounts.length - 1) * 0.5)];
+const percentile90 = sortedAmounts[Math.floor((sortedAmounts.length - 1) * 0.9)];
+const userCounts = regularUsers.map(user => `${user.username}:${transactions.filter(tx => tx.fromUserId === user.id).length}`).join(', ');
 const start = transactions.reduce((earliest, tx) => tx.timestamp < earliest ? tx.timestamp : earliest, transactions[0].timestamp);
 const end = transactions.reduce((latest, tx) => tx.timestamp > latest ? tx.timestamp : latest, transactions[0].timestamp);
-const localEndDate = new Date(now.getTime() + 330 * 60 * 1000).toISOString().slice(0, 10);
 
 console.log(`Created ${transactions.length} synthetic transactions for ${regularUsers.length} user accounts.`);
-console.log(`Date range: ${start} through ${end} (local demo date: ${localEndDate}).`);
-console.log(`Flagged historical examples: ${alerts.length}; historical safe records: ${transactions.length - alerts.length}.`);
-console.log('Live demo cases: 10 safe and 10 flag-generating transfers; use the current user accounts and keep blockchain mode read-only.');
-console.log(`Flagged live-demo amount: ${scenarios.flaggedAmount}; safe amounts: ${scenarios.safeAmounts.join(', ')}.`);
+console.log(`Date range: ${start} through ${end} (India local end date: ${localToday}).`);
+console.log(`Historical outcomes: ${routineTransactions.length} routine, ${alerts.length} flagged (${((alerts.length / transactions.length) * 100).toFixed(1)}% flagged).`);
+console.log(`Routine amounts: median ₹${median}, 90th percentile ₹${percentile90}, range ₹${sortedAmounts[0]}–₹${sortedAmounts[sortedAmounts.length - 1]}.`);
+console.log(`Transactions per account: ${userCounts}.`);
+console.log('Validated live demo pairs (all safe cases below threshold; all flagged cases above threshold):');
+demoResults.forEach(({ pair, safe, flagged }) => {
+  console.log(`  ${pair.sender} → ${pair.safeTo} ₹${pair.safeAmount} (safe ${safe.suspicionScore}) | ${pair.sender} → ${pair.flaggedTo} ₹${pair.flaggedAmount} (flagged ${flagged.suspicionScore})`);
+});
