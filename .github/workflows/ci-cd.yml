@@ -177,6 +177,16 @@ jobs:
           fi
           curl --fail --silent --show-error --request POST "$RENDER_DEPLOY_HOOK_URL"
 
+      - name: Trigger Render frontend deployment
+        env:
+          RENDER_FRONTEND_DEPLOY_HOOK_URL: ${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_FRONTEND_DEPLOY_HOOK_URL" ]; then
+            echo "RENDER_FRONTEND_DEPLOY_HOOK_URL is missing from GitHub Actions secrets."
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST "$RENDER_FRONTEND_DEPLOY_HOOK_URL"
+
       - name: Check Render backend health
         run: |
           HEALTH_URL="https://blockchain-backend-gx44.onrender.com/api/health"
@@ -190,6 +200,21 @@ jobs:
             sleep 10
           done
           echo "Render backend did not become healthy in time."
+          exit 1
+
+      - name: Check Render frontend
+        run: |
+          FRONTEND_URL="https://blockchain-frontend-0qlf.onrender.com/"
+          for attempt in $(seq 1 60); do
+            page=$(curl --silent --show-error --fail "$FRONTEND_URL" || true)
+            if echo "$page" | grep -q 'TranzSafely' && echo "$page" | grep -q 'blockchain-backend-gx44.onrender.com/api'; then
+              echo "Render frontend is serving TranzSafely and is configured to use the backend."
+              exit 0
+            fi
+            echo "Waiting for Render frontend ($attempt/60)..."
+            sleep 10
+          done
+          echo "Render frontend did not serve the expected app and backend configuration in time."
           exit 1
 
       - name: Report pipeline metrics
