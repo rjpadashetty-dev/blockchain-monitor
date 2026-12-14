@@ -35,6 +35,17 @@ function randomInt(min, max) {
   return min + Math.floor(random() * (max - min + 1));
 }
 
+function poisson(lambda) {
+  const limit = Math.exp(-lambda);
+  let product = 1;
+  let count = 0;
+  do {
+    count += 1;
+    product *= random();
+  } while (product > limit);
+  return count - 1;
+}
+
 function choose(items) {
   return items[Math.floor(random() * items.length)];
 }
@@ -64,19 +75,19 @@ const demoPairs = [
 const demoPairBySender = new Map(demoPairs.map(pair => [pair.sender, pair]));
 const userByUsername = new Map(data.users.map(user => [user.username.toLowerCase(), user]));
 const profileByUsername = {
-  junaid: { monthlyRate: 3, spendingScale: 0.78 },
-  rajesh: { monthlyRate: 8, spendingScale: 1.02 },
-  sharanagouda: { monthlyRate: 6, spendingScale: 0.92 },
-  sainath: { monthlyRate: 11, spendingScale: 1.18 },
-  priya: { monthlyRate: 4, spendingScale: 0.82 },
-  amit: { monthlyRate: 7, spendingScale: 1.12 },
-  neha: { monthlyRate: 12, spendingScale: 1.28 },
-  rohit: { monthlyRate: 6, spendingScale: 0.96 },
-  ananya: { monthlyRate: 9, spendingScale: 1.08 },
-  vikram: { monthlyRate: 4, spendingScale: 0.86 },
-  kavya: { monthlyRate: 13, spendingScale: 1.24 },
-  arjun: { monthlyRate: 5, spendingScale: 0.9 },
-  deepak: { monthlyRate: 8, spendingScale: 1.15 }
+  junaid: { monthlyRate: 1.2, spendingScale: 0.78 },
+  rajesh: { monthlyRate: 3, spendingScale: 1.02 },
+  sharanagouda: { monthlyRate: 2, spendingScale: 0.92 },
+  sainath: { monthlyRate: 3.5, spendingScale: 1.18 },
+  priya: { monthlyRate: 1.3, spendingScale: 0.82 },
+  amit: { monthlyRate: 2.5, spendingScale: 1.12 },
+  neha: { monthlyRate: 3.8, spendingScale: 1.28 },
+  rohit: { monthlyRate: 2, spendingScale: 0.96 },
+  ananya: { monthlyRate: 3.1, spendingScale: 1.08 },
+  vikram: { monthlyRate: 1.2, spendingScale: 0.86 },
+  kavya: { monthlyRate: 3.7, spendingScale: 1.24 },
+  arjun: { monthlyRate: 1.8, spendingScale: 0.9 },
+  deepak: { monthlyRate: 2.9, spendingScale: 1.15 }
 };
 const missingUsers = demoPairs.flatMap(pair => [pair.sender, pair.safeTo, pair.flaggedTo])
   .filter(username => !userByUsername.has(username));
@@ -107,9 +118,11 @@ const timeBands = [
   { min: 22, max: 23, weight: 6 },
   { min: 0, max: 5, weight: 2 }
 ];
-const historicalFlagAmounts = [21800, 26350, 33750, 24100, 38400, 22750, 31800, 26950, 42100, 29750];
-const historicalFlagHours = [2, 10, 14, 20, 23, 9, 16, 1, 18, 22];
-const historicalFlagTimes = [];
+const historicalFlagAmounts = [
+  21800, 26350, 33750, 24100, 38400, 22750, 31800, 26950, 42100, 29750,
+  24600, 35200, 20950, 44800, 27450, 39600, 23100, 32500, 48750, 29100
+];
+const historicalFlagHours = [2, 10, 14, 20, 23, 9, 16, 1, 18, 22, 8, 3, 12, 19, 0, 15, 21, 5, 11, 17];
 const dayMs = 24 * 60 * 60 * 1000;
 
 function randomTime() {
@@ -138,7 +151,7 @@ function timestampForRoutineDate(dateKey) {
   return timestampAtLocal(dateKey, hour, minute);
 }
 
-function randomRoutineAmount(user) {
+function randomRoutineAmount(user, timestamp) {
   const roll = random();
   let amount;
   if (roll < 0.56) amount = randomInt(120, 900);
@@ -146,7 +159,11 @@ function randomRoutineAmount(user) {
   else if (roll < 0.98) amount = randomInt(2500, 7000);
   else amount = randomInt(7000, 9000);
   const scale = profileByUsername[user.username.toLowerCase()]?.spendingScale || 1;
-  return Math.max(100, Math.round((amount * scale) / 10) * 10);
+  amount = Math.max(100, Math.round((amount * scale) / 10) * 10);
+  if (demoPairBySender.has(user.username.toLowerCase()) && new Date(timestamp).getTime() >= recentCutoff) {
+    amount = Math.min(amount, 4000);
+  }
+  return amount;
 }
 
 function chooseDayOfMonth(year, monthIndex, firstDay, lastDay) {
@@ -258,7 +275,7 @@ regularUsers.forEach(sender => {
       : daysInMonth;
     const expectedCount = profile.monthlyRate * (lastDay / daysInMonth);
     const variance = Math.sqrt(Math.max(expectedCount, 1)) * (random() - 0.5) * 1.8;
-    const count = Math.max(1, Math.round(expectedCount + variance));
+    const count = poisson(expectedCount);
 
     for (let index = 0; index < count; index += 1) {
       const day = chooseDayOfMonth(month.year, month.monthIndex, 1, lastDay);
@@ -267,7 +284,7 @@ regularUsers.forEach(sender => {
       addTransaction({
         from: sender,
         to: routineRecipient(sender, timestamp),
-        amount: randomRoutineAmount(sender),
+        amount: randomRoutineAmount(sender, timestamp),
         timestamp,
         note: choose(routineNotes)
       });
@@ -297,17 +314,25 @@ for (const pair of demoPairs) {
   }
 }
 
-demoPairs.forEach((pair, index) => {
-  const sender = userByUsername.get(pair.sender);
-  const riskRecipient = userByUsername.get(pair.flaggedTo);
-  const monthIndex = 4 + (index % 6);
+historicalFlagAmounts.forEach((amount, index) => {
+  const sender = activeUsers[index % activeUsers.length];
+  const pair = demoPairBySender.get(sender.username.toLowerCase());
+  const preferredRiskRecipient = index < demoPairs.length && pair
+    ? userByUsername.get(pair.flaggedTo)
+    : null;
+  const possibleRecipients = activeUsers.filter(user =>
+    user.id !== sender.id &&
+    user.id !== (pair ? userByUsername.get(pair.safeTo).id : null) &&
+    user.id !== (pair ? userByUsername.get(pair.flaggedTo).id : null)
+  );
+  const riskRecipient = preferredRiskRecipient || choose(possibleRecipients);
+  const monthIndex = 4 + Math.floor(index * 6 / historicalFlagAmounts.length);
   const year = 2026;
   const day = randomInt(4, 26);
   const hour = historicalFlagHours[index];
   const minute = randomInt(0, 59);
   const dateKey = `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
   const timestamp = timestampAtLocal(dateKey, hour, minute);
-  const amount = historicalFlagAmounts[index];
   const reasons = [
     'Extremely large amount (>$20,000)',
     `Amount exceeds sender baseline by ${randomInt(420, 1150)}%`,

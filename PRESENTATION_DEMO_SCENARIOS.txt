@@ -5,11 +5,12 @@ These are synthetic application-ledger transfers, not blockchain transactions.
 They are designed for the natural-variation seed in backend/db.json.
 
 SEED PATTERN
-- 728 historical transactions: 718 routine and 10 pre-flagged (1.4% flagged).
-- Per-user activity varies from 20 to 102 transfers over 1 May–15 Dec 2026.
-- Routine amounts range from ₹110 to ₹9,930; median ₹910 and 90th percentile
-  ₹3,230. The 90th percentile is about 255% above the median.
-- 77% of routine transactions fall on weekdays; 85% go to a previously used
+- 288 historical transactions: 268 routine and 20 pre-flagged (6.9% flagged).
+- Per-user activity varies from 9 to 35 outgoing transfers over 1 May–15 Dec
+  2026.
+- Routine amounts range from ₹100 to ₹9,820; median ₹820 and 90th percentile
+  ₹3,220. The 90th percentile is about 293% above the median.
+- 77% of routine transactions fall on weekdays; 73% go to a previously used
   recipient. Times are varied across morning, midday, afternoon and evening;
   only 3% are overnight and 6% are late-night.
 
@@ -19,9 +20,9 @@ BEFORE THE DEMO
    application transactions; it does not call the blockchain transfer helper.
 3. Use only these synthetic accounts. Each admin transfer updates demo balances
    and adds a transaction record/alert.
-4. After the updated seed is deployed to Render, use the authenticated POST
-   /api/admin/reseed-synthetic-dataset endpoint to load it. This replaces hosted
-   transaction and alert records and resets seeded account balances.
+4. The new 288-row seed must be deployed and then loaded into Render using the
+   authenticated POST /api/admin/reseed-synthetic-dataset endpoint. This replaces
+   hosted transaction and alert records and resets seeded account balances.
 5. After reseeding, verify one safe and one flagged case in the UI before the
    presentation. Render data/configuration may differ from the local seed.
 
@@ -32,37 +33,37 @@ enter the amount, and execute. After each flagged transfer, open Alerts or the
 flagged transaction list to show the review alert. Admin review is manual; the
 transfer is not automatically blocked.
 
-1. SAFE: Rajesh -> Neha, ₹850 (51% of Rajesh's recent average)
-   FLAGGED: Rajesh -> Ananya, ₹22,600 (13.6x recent average)
-2. SAFE: Sharanagouda -> Rohit, ₹1,120 (149%)
-   FLAGGED: Sharanagouda -> Vikram, ₹28,600 (38x)
-3. SAFE: Sainath -> Ananya, ₹1,450 (55%)
-   FLAGGED: Sainath -> Kavya, ₹33,750 (12.9x)
-4. SAFE: Priya -> Vikram, ₹680 (74%)
-   FLAGGED: Priya -> Arjun, ₹24,100 (26.3x)
-5. SAFE: Amit -> Kavya, ₹2,100 (102%)
-   FLAGGED: Amit -> Deepak, ₹38,400 (18.6x)
-6. SAFE: Neha -> Arjun, ₹975 (45%)
-   FLAGGED: Neha -> Rajesh, ₹26,000 (11.9x)
-7. SAFE: Rohit -> Deepak, ₹1,650 (107%)
-   FLAGGED: Rohit -> Sharanagouda, ₹31,800 (20.6x)
-8. SAFE: Ananya -> Rajesh, ₹1,250 (73%)
-   FLAGGED: Ananya -> Sainath, ₹26,950 (15.8x)
-9. SAFE: Vikram -> Sharanagouda, ₹780 (76%)
-   FLAGGED: Vikram -> Priya, ₹42,100 (41x)
-10. SAFE: Kavya -> Sainath, ₹1,920 (212%)
-    FLAGGED: Kavya -> Amit, ₹30,000 (33.2x)
+1. SAFE: Rajesh -> Neha, ₹850 (143% of recent average)
+   FLAGGED: Rajesh -> Ananya, ₹22,600 (38.1x recent average)
+2. SAFE: Sharanagouda -> Rohit, ₹1,120 (64%)
+   FLAGGED: Sharanagouda -> Vikram, ₹28,600 (16.4x)
+3. SAFE: Sainath -> Ananya, ₹1,450 (161%)
+   FLAGGED: Sainath -> Kavya, ₹33,750 (37.4x)
+4. SAFE: Priya -> Vikram, ₹680 (78%)
+   FLAGGED: Priya -> Arjun, ₹24,100 (27.7x)
+5. SAFE: Amit -> Kavya, ₹2,100 (121%)
+   FLAGGED: Amit -> Deepak, ₹38,400 (22x)
+6. SAFE: Neha -> Arjun, ₹975 (57%)
+   FLAGGED: Neha -> Rajesh, ₹26,000 (15.1x)
+7. SAFE: Rohit -> Deepak, ₹1,650 (104%)
+   FLAGGED: Rohit -> Sharanagouda, ₹31,800 (20.1x)
+8. SAFE: Ananya -> Rajesh, ₹1,250 (329%)
+   FLAGGED: Ananya -> Sainath, ₹26,950 (70.9x)
+9. SAFE: Vikram -> Sharanagouda, ₹780 (163%)
+   FLAGGED: Vikram -> Priya, ₹42,100 (87.7x)
+10. SAFE: Kavya -> Sainath, ₹1,920 (129%)
+    FLAGGED: Kavya -> Amit, ₹30,000 (20.2x)
 
 EXPECTED DETECTOR BEHAVIOR
-- The safe demo amounts are 45%–212% of each sender's recent average and use
+- The safe demo amounts are 57%–329% of each sender's recent average and use
   recipients seen in the last 30 days. They validated below the 0.5 threshold.
-- Each flagged demo amount is 11.9x–41x the sender's recent average, at least
+- Each flagged demo amount is 15.1x–87.7x the sender's recent average, at least
   ₹20,000, and uses an unfamiliar recipient. The detector validated them at
   scores 0.57–0.61 at 12:30 India time; unusual-hour scoring can add 0.15.
 - These are code/configuration demonstrations, not calibrated fraud predictions.
   The detector's amount thresholds are labeled in USD in code while the UI shows
   rupees; the app currently compares the numeric amount without currency conversion.
-- The seed includes 10 already-flagged historical examples for the admin view.
+- The seed includes 20 already-flagged historical examples for the admin view.
   The 10 flagged transfers above are additional live actions, not those stored
   historical examples.
 
