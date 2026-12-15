@@ -46,7 +46,11 @@ function checkLargeAmount(amount) {
 }
 
 function checkUnusualHour(timestamp) {
-  const hour = new Date(timestamp).getHours();
+  const hour = Number(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    hourCycle: 'h23'
+  }).format(new Date(timestamp)));
   if (hour >= THRESHOLDS.UNUSUAL_HOUR_START && hour <= THRESHOLDS.UNUSUAL_HOUR_END) {
     return { score: 1.0, reason: `Unusual hour (${hour}:00 AM)` };
   }
@@ -54,18 +58,15 @@ function checkUnusualHour(timestamp) {
   return { score: 0.0, reason: null };
 }
 
-function checkVelocity(fromUserId, timestamp) {
-  const windowStart = new Date(timestamp);
-  windowStart.setHours(windowStart.getHours() - THRESHOLDS.VELOCITY_WINDOW_HOURS);
+function checkVelocity(fromUserId, timestamp, transactions) {
+  const windowStart = new Date(new Date(timestamp).getTime() - THRESHOLDS.VELOCITY_WINDOW_HOURS * 60 * 60 * 1000);
 
-  const recentTxCount = db.get('transactions')
+  const recentTxCount = transactions
     .filter(tx =>
       tx.fromUserId === fromUserId &&
       new Date(tx.timestamp) >= windowStart &&
       new Date(tx.timestamp) <= new Date(timestamp)
-    )
-    .size()
-    .value();
+    ).length;
 
   if (recentTxCount >= THRESHOLDS.VELOCITY_MAX_COUNT) {
     return { score: 1.0, reason: 'Velocity spike (too many transactions in 1 hour)' };
@@ -76,16 +77,16 @@ function checkVelocity(fromUserId, timestamp) {
   return { score: 0.0, reason: null };
 }
 
-function checkAmountVsAverage(fromUserId, amount) {
-  const thirtyDaysAgo = new Date();
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+function checkAmountVsAverage(fromUserId, amount, timestamp, transactions) {
+  const referenceTime = new Date(timestamp);
+  const thirtyDaysAgo = new Date(referenceTime.getTime() - 30 * 24 * 60 * 60 * 1000);
 
-  const userTxs = db.get('transactions')
+  const userTxs = transactions
     .filter(tx =>
       tx.fromUserId === fromUserId &&
-      new Date(tx.timestamp) >= thirtyDaysAgo
-    )
-    .value();
+      new Date(tx.timestamp) >= thirtyDaysAgo &&
+      new Date(tx.timestamp) < referenceTime
+    );
 
   if (userTxs.length === 0) return { score: 0.2, reason: 'No transaction history (new user)' };
 
@@ -102,17 +103,17 @@ function checkAmountVsAverage(fromUserId, amount) {
   return { score: 0.0, reason: null };
 }
 
-function checkNewRecipient(fromUserId, toUserId) {
-  const thirtyDaysAgo = new Date();
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - THRESHOLDS.NEW_RECIPIENT_DAYS);
+function checkNewRecipient(fromUserId, toUserId, timestamp, transactions) {
+  const referenceTime = new Date(timestamp);
+  const thirtyDaysAgo = new Date(referenceTime.getTime() - THRESHOLDS.NEW_RECIPIENT_DAYS * 24 * 60 * 60 * 1000);
 
-  const previousTx = db.get('transactions')
+  const previousTx = transactions
     .find(tx =>
       tx.fromUserId === fromUserId &&
       tx.toUserId === toUserId &&
-      new Date(tx.timestamp) >= thirtyDaysAgo
-    )
-    .value();
+      new Date(tx.timestamp) >= thirtyDaysAgo &&
+      new Date(tx.timestamp) < referenceTime
+    );
 
   if (!previousTx) {
     return { score: 0.7, reason: 'New/unfamiliar recipient' };
@@ -129,15 +130,16 @@ function checkRoundNumber(amount) {
 
 // ─── Main Scoring Function ────────────────────────────────────────────────────
 
-function analyzeTransaction({ fromUserId, toUserId, amount, timestamp }) {
+function analyzeTransaction({ fromUserId, toUserId, amount, timestamp, history }) {
   const ts = timestamp || new Date().toISOString();
+  const transactions = Array.isArray(history) ? history : db.get('transactions').value();
 
   const checks = {
     largeAmount: checkLargeAmount(amount),
     unusualHour: checkUnusualHour(ts),
-    velocitySpike: checkVelocity(fromUserId, ts),
-    amountVsAverage: checkAmountVsAverage(fromUserId, amount),
-    newRecipient: checkNewRecipient(fromUserId, toUserId),
+    velocitySpike: checkVelocity(fromUserId, ts, transactions),
+    amountVsAverage: checkAmountVsAverage(fromUserId, amount, ts, transactions),
+    newRecipient: checkNewRecipient(fromUserId, toUserId, ts, transactions),
     roundNumber: checkRoundNumber(amount)
   };
 

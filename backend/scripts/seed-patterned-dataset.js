@@ -218,10 +218,9 @@ let sequence = 1;
 const transactions = [];
 const alerts = [];
 
-function addTransaction({ from, to, amount, timestamp, suspicious = false, score = 0, reasons = [], note = '' }) {
+function addTransaction({ from, to, amount, timestamp, note = '' }) {
   const id = `demo-tx-${String(sequence++).padStart(4, '0')}`;
   const fee = Number((amount * 0.001).toFixed(4));
-  const severity = suspicious ? (score >= 0.8 ? 'critical' : 'high') : score >= 0.3 ? 'medium' : 'low';
   const transaction = {
     id,
     txHash: `internal-${id}`,
@@ -231,33 +230,19 @@ function addTransaction({ from, to, amount, timestamp, suspicious = false, score
     toAddress: to.walletAddress || '',
     amount,
     fee,
-    status: suspicious ? 'flagged' : 'confirmed',
+    status: 'confirmed',
     blockNumber: null,
     timestamp,
     note,
-    suspicionScore: score,
-    suspicious,
-    suspicionReasons: reasons,
-    severity,
+    suspicionScore: 0,
+    suspicious: false,
+    suspicionReasons: [],
+    severity: 'low',
     transactionType: 'transfer',
     chain: 'internal'
   };
   transactions.push(transaction);
-
-  if (suspicious) {
-    alerts.push({
-      id: `demo-alert-${String(alerts.length + 1).padStart(3, '0')}`,
-      type: 'suspicious_transaction',
-      severity,
-      transactionId: id,
-      userId: from.id,
-      message: `Synthetic historical alert: ${reasons.join(', ')}`,
-      timestamp,
-      resolved: false,
-      resolvedBy: null,
-      resolvedAt: null
-    });
-  }
+  return transaction;
 }
 
 const months = [];
@@ -333,35 +318,58 @@ historicalFlagAmounts.forEach((amount, index) => {
   const minute = randomInt(0, 59);
   const dateKey = `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
   const timestamp = timestampAtLocal(dateKey, hour, minute);
-  const reasons = [
-    'Extremely large amount (>$20,000)',
-    `Amount exceeds sender baseline by ${randomInt(420, 1150)}%`,
-    'New/unfamiliar recipient'
-  ];
-
-  if (hour <= 5 || hour >= 22) reasons.push('Unusual transaction hour');
-  if (amount % 10000 === 0 || amount % 1000 === 0) reasons.push('Suspicious round number amount');
-
-  const score = Number((0.59 + random() * 0.29).toFixed(2));
   addTransaction({
     from: sender,
     to: riskRecipient,
     amount,
     timestamp,
-    suspicious: true,
-    score,
-    reasons,
     note: 'High-value transfer flagged for review'
   });
 });
 
-data.transactions = transactions.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+const { analyzeTransaction } = require('../ml/anomalyDetector');
+const chronologicalTransactions = transactions.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+const scoringHistory = [];
+// Replay each synthetic transfer in time order so its score reflects only prior activity.
+chronologicalTransactions.forEach(transaction => {
+  const analysis = analyzeTransaction({
+    fromUserId: transaction.fromUserId,
+    toUserId: transaction.toUserId,
+    amount: transaction.amount,
+    timestamp: transaction.timestamp,
+    history: scoringHistory
+  });
+
+  transaction.suspicionScore = analysis.suspicionScore;
+  transaction.suspicious = analysis.suspicious;
+  transaction.suspicionReasons = analysis.suspicionReasons;
+  transaction.severity = analysis.severity;
+  transaction.status = analysis.suspicious ? 'flagged' : 'confirmed';
+
+  if (analysis.suspicious) {
+    alerts.push({
+      id: `demo-alert-${String(alerts.length + 1).padStart(3, '0')}`,
+      type: 'suspicious_transaction',
+      severity: analysis.severity,
+      transactionId: transaction.id,
+      userId: transaction.fromUserId,
+      message: `Synthetic historical alert: ${analysis.suspicionReasons.join(', ')}`,
+      timestamp: transaction.timestamp,
+      resolved: false,
+      resolvedBy: null,
+      resolvedAt: null
+    });
+  }
+
+  scoringHistory.push(transaction);
+});
+
+data.transactions = chronologicalTransactions.slice().reverse();
 data.alerts = alerts;
 data.helpRequests = data.helpRequests || [];
 data.systemLogs = data.systemLogs || [];
 fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`);
 
-const { analyzeTransaction } = require('../ml/anomalyDetector');
 const daytimeTimestamp = timestampAtLocal(localToday, 12, 30, 0);
 const demoResults = demoPairs.map(pair => {
   const sender = userByUsername.get(pair.sender);

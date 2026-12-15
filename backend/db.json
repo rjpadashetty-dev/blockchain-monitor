@@ -346,11 +346,13 @@
       "fee": 0.49,
       "status": "confirmed",
       "blockNumber": null,
-      "timestamp": "2026-12-14T19:39:12.000Z",
+      "timestamp": "2026-12-15T01:30:12.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -366,11 +368,13 @@
       "fee": 0.51,
       "status": "confirmed",
       "blockNumber": null,
-      "timestamp": "2026-12-14T18:59:10.000Z",
+      "timestamp": "2026-12-14T21:27:10.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.15,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Unusual hour (2:00 AM)"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -388,9 +392,11 @@
       "blockNumber": null,
       "timestamp": "2026-12-11T06:14:57.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -408,9 +414,11 @@
       "blockNumber": null,
       "timestamp": "2026-12-10T16:11:04.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -428,9 +436,12 @@
       "blockNumber": null,
       "timestamp": "2026-12-10T12:55:08.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.225,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount",
+        "Amount exceeds 30-day average by 401%"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -468,10 +479,13 @@
       "blockNumber": null,
       "timestamp": "2026-12-09T01:30:16.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.32,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Amount exceeds 30-day average by 512%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -488,9 +502,11 @@
       "blockNumber": null,
       "timestamp": "2026-12-08T13:37:19.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -508,9 +524,11 @@
       "blockNumber": null,
       "timestamp": "2026-12-08T09:54:12.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -528,9 +546,11 @@
       "blockNumber": null,
       "timestamp": "2026-12-07T23:10:56.000Z",
       "note": "School or course fees",
-      "suspicionScore": 0,
+      "suspicionScore": 0.15,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Unusual hour (4:00 AM)"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -548,9 +568,11 @@
       "blockNumber": null,
       "timestamp": "2026-12-07T15:30:15.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -588,9 +610,11 @@
       "blockNumber": null,
       "timestamp": "2026-12-04T14:51:30.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -608,9 +632,11 @@
       "blockNumber": null,
       "timestamp": "2026-12-04T04:27:05.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -668,9 +694,11 @@
       "blockNumber": null,
       "timestamp": "2026-12-02T08:44:00.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -688,9 +716,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-30T16:18:12.000Z",
       "note": "Shared utility bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -708,9 +738,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-30T10:34:38.000Z",
       "note": "Groceries and household supplies",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -728,9 +760,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-30T07:03:03.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -748,9 +782,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-28T23:41:20.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.15,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Unusual hour (5:00 AM)"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -808,10 +844,14 @@
       "blockNumber": null,
       "timestamp": "2026-11-26T06:31:11.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.395,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Moderately large amount",
+        "Amount exceeds 30-day average by 656%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -828,9 +868,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-25T06:48:39.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -868,10 +910,13 @@
       "blockNumber": null,
       "timestamp": "2026-11-23T18:29:20.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.31,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Late night transaction",
+        "Amount exceeds 30-day average by 605%"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -888,9 +933,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-23T07:50:46.000Z",
       "note": "School or course fees",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -908,9 +955,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-22T03:21:07.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -928,9 +977,12 @@
       "blockNumber": null,
       "timestamp": "2026-11-21T08:12:49.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -988,9 +1040,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-19T12:04:30.000Z",
       "note": "Groceries and household supplies",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1048,9 +1102,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-19T03:01:11.000Z",
       "note": "Household contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1068,9 +1124,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-18T11:51:18.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1108,9 +1166,13 @@
       "blockNumber": null,
       "timestamp": "2026-11-16T18:29:29.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.205,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount",
+        "Late night transaction",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1168,9 +1230,12 @@
       "blockNumber": null,
       "timestamp": "2026-11-14T15:03:34.000Z",
       "note": "Household contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1208,9 +1273,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-12T08:27:02.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1228,9 +1295,12 @@
       "blockNumber": null,
       "timestamp": "2026-11-11T02:28:41.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1268,9 +1338,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-08T11:36:47.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.15,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Large amount (>$5,000)"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1348,9 +1420,12 @@
       "blockNumber": null,
       "timestamp": "2026-11-04T08:32:40.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1368,9 +1443,12 @@
       "blockNumber": null,
       "timestamp": "2026-11-03T17:50:14.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.13,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Late night transaction",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1388,9 +1466,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-03T05:39:24.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1408,9 +1488,13 @@
       "blockNumber": null,
       "timestamp": "2026-11-02T18:01:44.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.18,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Late night transaction",
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1428,9 +1512,11 @@
       "blockNumber": null,
       "timestamp": "2026-11-02T07:15:32.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1488,9 +1574,11 @@
       "blockNumber": null,
       "timestamp": "2026-10-31T16:23:12.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1528,9 +1616,11 @@
       "blockNumber": null,
       "timestamp": "2026-10-28T08:13:59.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1548,10 +1638,13 @@
       "blockNumber": null,
       "timestamp": "2026-10-27T12:00:46.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.4,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Large amount (>$5,000)",
+        "Amount exceeds 30-day average by 1155%"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -1568,9 +1661,12 @@
       "blockNumber": null,
       "timestamp": "2026-10-26T16:46:35.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.13,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Late night transaction",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1588,9 +1684,11 @@
       "blockNumber": null,
       "timestamp": "2026-10-26T11:09:18.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1608,9 +1706,12 @@
       "blockNumber": null,
       "timestamp": "2026-10-23T00:21:04.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.22,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Unusual hour (5:00 AM)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1628,9 +1729,12 @@
       "blockNumber": null,
       "timestamp": "2026-10-22T14:07:10.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.145,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1648,34 +1752,12 @@
       "blockNumber": null,
       "timestamp": "2026-10-22T12:49:22.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0288",
-      "txHash": "internal-demo-tx-0288",
-      "fromUserId": "user-008",
-      "toUserId": "user-012",
-      "fromAddress": "0xuser008000000000000000000000000000000000",
-      "toAddress": "0xuser012000000000000000000000000000000000",
-      "amount": 29100,
-      "fee": 29.1,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-10-22T12:21:47.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.7,
-      "suspicious": true,
       "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 717%",
         "New/unfamiliar recipient"
       ],
-      "severity": "high",
+      "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -1712,10 +1794,13 @@
       "blockNumber": null,
       "timestamp": "2026-10-22T08:24:39.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.4,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Large amount (>$5,000)",
+        "Amount exceeds 30-day average by 611%"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -1732,10 +1817,37 @@
       "blockNumber": null,
       "timestamp": "2026-10-21T07:56:46.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.22,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Large amount (>$5,000)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
+      "id": "demo-tx-0288",
+      "txHash": "internal-demo-tx-0288",
+      "fromUserId": "user-008",
+      "toUserId": "user-007",
+      "fromAddress": "0xuser008000000000000000000000000000000000",
+      "toAddress": "0xuser007000000000000000000000000000000000",
+      "amount": 29100,
+      "fee": 29.1,
+      "status": "flagged",
+      "blockNumber": null,
+      "timestamp": "2026-10-20T11:30:18.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.57,
+      "suspicious": true,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "Amount exceeds 30-day average by 1183%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "high",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -1756,31 +1868,6 @@
       "suspicious": false,
       "suspicionReasons": [],
       "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0286",
-      "txHash": "internal-demo-tx-0286",
-      "fromUserId": "user-006",
-      "toUserId": "user-007",
-      "fromAddress": "0xuser006000000000000000000000000000000000",
-      "toAddress": "0xuser007000000000000000000000000000000000",
-      "amount": 32500,
-      "fee": 32.5,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-10-19T23:59:32.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.6,
-      "suspicious": true,
-      "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 897%",
-        "New/unfamiliar recipient",
-        "Unusual transaction hour"
-      ],
-      "severity": "high",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -1817,9 +1904,11 @@
       "blockNumber": null,
       "timestamp": "2026-10-18T07:48:09.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1837,9 +1926,11 @@
       "blockNumber": null,
       "timestamp": "2026-10-17T16:13:29.000Z",
       "note": "School or course fees",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1857,9 +1948,11 @@
       "blockNumber": null,
       "timestamp": "2026-10-16T14:46:59.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1877,9 +1970,11 @@
       "blockNumber": null,
       "timestamp": "2026-10-16T14:35:30.000Z",
       "note": "Household contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1897,9 +1992,11 @@
       "blockNumber": null,
       "timestamp": "2026-10-16T05:53:57.000Z",
       "note": "Shared utility bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.15,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Large amount (>$5,000)"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -1957,32 +2054,34 @@
       "blockNumber": null,
       "timestamp": "2026-10-13T14:36:39.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
     {
-      "id": "demo-tx-0287",
-      "txHash": "internal-demo-tx-0287",
-      "fromUserId": "user-007",
-      "toUserId": "user-005",
-      "fromAddress": "0xuser007000000000000000000000000000000000",
-      "toAddress": "0xuser005000000000000000000000000000000000",
-      "amount": 48750,
-      "fee": 48.75,
+      "id": "demo-tx-0286",
+      "txHash": "internal-demo-tx-0286",
+      "fromUserId": "user-006",
+      "toUserId": "user-003",
+      "fromAddress": "0xuser006000000000000000000000000000000000",
+      "toAddress": "0x9876543210fedcba9876543210fedcba98765432",
+      "amount": 32500,
+      "fee": 32.5,
       "status": "flagged",
       "blockNumber": null,
-      "timestamp": "2026-10-11T06:21:37.000Z",
+      "timestamp": "2026-10-13T00:22:19.000Z",
       "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.6,
+      "suspicionScore": 0.65,
       "suspicious": true,
       "suspicionReasons": [
         "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 793%",
-        "New/unfamiliar recipient"
+        "Unusual hour (5:00 AM)",
+        "Amount exceeds 30-day average by 1796%"
       ],
       "severity": "high",
       "transactionType": "transfer",
@@ -2029,6 +2128,30 @@
       "chain": "internal"
     },
     {
+      "id": "demo-tx-0287",
+      "txHash": "internal-demo-tx-0287",
+      "fromUserId": "user-007",
+      "toUserId": "user-002",
+      "fromAddress": "0xuser007000000000000000000000000000000000",
+      "toAddress": "0xabcdef1234567890abcdef1234567890abcdef12",
+      "amount": 48750,
+      "fee": 48.75,
+      "status": "flagged",
+      "blockNumber": null,
+      "timestamp": "2026-10-09T05:46:28.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.57,
+      "suspicious": true,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "Amount exceeds 30-day average by 32500%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "high",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
       "id": "demo-tx-0221",
       "txHash": "internal-demo-tx-0221",
       "fromUserId": "user-010",
@@ -2041,9 +2164,11 @@
       "blockNumber": null,
       "timestamp": "2026-10-08T14:14:08.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2081,9 +2206,11 @@
       "blockNumber": null,
       "timestamp": "2026-10-07T13:17:01.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2101,9 +2228,11 @@
       "blockNumber": null,
       "timestamp": "2026-10-07T12:29:02.000Z",
       "note": "Groceries and household supplies",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2121,10 +2250,14 @@
       "blockNumber": null,
       "timestamp": "2026-10-07T04:11:43.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.37,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Large amount (>$5,000)",
+        "Amount exceeds 30-day average by 323%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -2181,9 +2314,13 @@
       "blockNumber": null,
       "timestamp": "2026-10-02T16:40:07.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.18,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Late night transaction",
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2221,9 +2358,11 @@
       "blockNumber": null,
       "timestamp": "2026-10-01T13:59:12.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2261,9 +2400,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-30T17:26:31.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.06,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Late night transaction"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2281,9 +2422,12 @@
       "blockNumber": null,
       "timestamp": "2026-09-29T14:11:18.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2301,9 +2445,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-29T12:45:46.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2341,9 +2487,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-27T12:10:20.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2361,9 +2509,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-27T08:16:47.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2401,9 +2551,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-26T04:43:35.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2421,10 +2573,13 @@
       "blockNumber": null,
       "timestamp": "2026-09-25T12:12:06.000Z",
       "note": "Household contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.3,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Large amount (>$5,000)",
+        "Amount exceeds 30-day average by 487%"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -2441,10 +2596,13 @@
       "blockNumber": null,
       "timestamp": "2026-09-25T08:16:35.000Z",
       "note": "Household contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.32,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Amount exceeds 30-day average by 785%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -2461,10 +2619,37 @@
       "blockNumber": null,
       "timestamp": "2026-09-25T02:47:03.000Z",
       "note": "Groceries and household supplies",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
+      "id": "demo-tx-0283",
+      "txHash": "internal-demo-tx-0283",
+      "fromUserId": "user-93b78ac3",
+      "toUserId": "user-002",
+      "fromAddress": "0x0528372068cccbcb3681c7a9445fb9e1ad8c2276",
+      "toAddress": "0xabcdef1234567890abcdef1234567890abcdef12",
+      "amount": 27450,
+      "fee": 27.45,
+      "status": "flagged",
+      "blockNumber": null,
+      "timestamp": "2026-09-24T19:11:04.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.52,
+      "suspicious": true,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "Unusual hour (0:00 AM)",
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "high",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -2481,9 +2666,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-23T14:57:23.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2501,9 +2688,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-23T09:10:29.000Z",
       "note": "School or course fees",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2561,9 +2750,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-22T13:10:49.000Z",
       "note": "School or course fees",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2589,30 +2780,6 @@
       "chain": "internal"
     },
     {
-      "id": "demo-tx-0284",
-      "txHash": "internal-demo-tx-0284",
-      "fromUserId": "user-004",
-      "toUserId": "user-005",
-      "fromAddress": "0xuser004000000000000000000000000000000000",
-      "toAddress": "0xuser005000000000000000000000000000000000",
-      "amount": 39600,
-      "fee": 39.6,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-09-22T09:50:51.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.72,
-      "suspicious": true,
-      "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 886%",
-        "New/unfamiliar recipient"
-      ],
-      "severity": "high",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
       "id": "demo-tx-0196",
       "txHash": "internal-demo-tx-0196",
       "fromUserId": "user-009",
@@ -2625,9 +2792,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-22T03:02:21.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2645,10 +2814,13 @@
       "blockNumber": null,
       "timestamp": "2026-09-21T13:32:55.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.3,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Large amount (>$5,000)",
+        "Amount exceeds 30-day average by 390%"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -2665,9 +2837,12 @@
       "blockNumber": null,
       "timestamp": "2026-09-21T05:27:49.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2725,9 +2900,12 @@
       "blockNumber": null,
       "timestamp": "2026-09-18T16:34:49.000Z",
       "note": "School or course fees",
-      "suspicionScore": 0,
+      "suspicionScore": 0.13,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Late night transaction",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2765,9 +2943,12 @@
       "blockNumber": null,
       "timestamp": "2026-09-16T14:51:43.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.145,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2785,34 +2966,12 @@
       "blockNumber": null,
       "timestamp": "2026-09-14T01:31:43.000Z",
       "note": "School or course fees",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0285",
-      "txHash": "internal-demo-tx-0285",
-      "fromUserId": "user-005",
-      "toUserId": "user-006",
-      "fromAddress": "0xuser005000000000000000000000000000000000",
-      "toAddress": "0xuser006000000000000000000000000000000000",
-      "amount": 23100,
-      "fee": 23.1,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-09-13T16:07:44.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.74,
-      "suspicious": true,
       "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 540%",
         "New/unfamiliar recipient"
       ],
-      "severity": "high",
+      "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -2829,9 +2988,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-13T11:44:27.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2849,10 +3010,37 @@
       "blockNumber": null,
       "timestamp": "2026-09-13T06:13:27.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.32,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Amount exceeds 30-day average by 569%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "medium",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
+      "id": "demo-tx-0285",
+      "txHash": "internal-demo-tx-0285",
+      "fromUserId": "user-005",
+      "toUserId": "user-93b78ac3",
+      "fromAddress": "0xuser005000000000000000000000000000000000",
+      "toAddress": "0x0528372068cccbcb3681c7a9445fb9e1ad8c2276",
+      "amount": 23100,
+      "fee": 23.1,
+      "status": "flagged",
+      "blockNumber": null,
+      "timestamp": "2026-09-11T16:23:51.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.57,
+      "suspicious": true,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "Amount exceeds 30-day average by 720%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "high",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -2889,9 +3077,13 @@
       "blockNumber": null,
       "timestamp": "2026-09-06T17:58:06.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.205,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount",
+        "Late night transaction",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2909,10 +3101,14 @@
       "blockNumber": null,
       "timestamp": "2026-09-06T12:58:01.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.47,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Large amount (>$5,000)",
+        "Amount exceeds 30-day average by 640%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -2929,33 +3125,34 @@
       "blockNumber": null,
       "timestamp": "2026-09-06T12:40:46.000Z",
       "note": "Shared utility bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
     {
-      "id": "demo-tx-0283",
-      "txHash": "internal-demo-tx-0283",
-      "fromUserId": "user-93b78ac3",
-      "toUserId": "user-011",
-      "fromAddress": "0x0528372068cccbcb3681c7a9445fb9e1ad8c2276",
-      "toAddress": "0xuser011000000000000000000000000000000000",
-      "amount": 27450,
-      "fee": 27.45,
+      "id": "demo-tx-0284",
+      "txHash": "internal-demo-tx-0284",
+      "fromUserId": "user-004",
+      "toUserId": "user-93b78ac3",
+      "fromAddress": "0xuser004000000000000000000000000000000000",
+      "toAddress": "0x0528372068cccbcb3681c7a9445fb9e1ad8c2276",
+      "amount": 39600,
+      "fee": 39.6,
       "status": "flagged",
       "blockNumber": null,
-      "timestamp": "2026-09-05T19:07:09.000Z",
+      "timestamp": "2026-09-06T10:22:47.000Z",
       "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.77,
+      "suspicionScore": 0.57,
       "suspicious": true,
       "suspicionReasons": [
         "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 868%",
-        "New/unfamiliar recipient",
-        "Unusual transaction hour"
+        "Amount exceeds 30-day average by 2819%",
+        "New/unfamiliar recipient"
       ],
       "severity": "high",
       "transactionType": "transfer",
@@ -2974,9 +3171,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-05T09:48:54.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -2994,9 +3193,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-05T06:45:53.000Z",
       "note": "Shared utility bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3034,9 +3235,11 @@
       "blockNumber": null,
       "timestamp": "2026-09-03T03:05:06.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3094,9 +3297,11 @@
       "blockNumber": null,
       "timestamp": "2026-08-25T13:46:13.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3114,33 +3319,33 @@
       "blockNumber": null,
       "timestamp": "2026-08-24T08:02:39.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
     {
-      "id": "demo-tx-0280",
-      "txHash": "internal-demo-tx-0280",
-      "fromUserId": "user-012",
-      "toUserId": "user-010",
-      "fromAddress": "0xuser012000000000000000000000000000000000",
-      "toAddress": "0xuser010000000000000000000000000000000000",
-      "amount": 35200,
-      "fee": 35.2,
+      "id": "demo-tx-0279",
+      "txHash": "internal-demo-tx-0279",
+      "fromUserId": "user-011",
+      "toUserId": "user-93b78ac3",
+      "fromAddress": "0xuser011000000000000000000000000000000000",
+      "toAddress": "0x0528372068cccbcb3681c7a9445fb9e1ad8c2276",
+      "amount": 24600,
+      "fee": 24.6,
       "status": "flagged",
       "blockNumber": null,
-      "timestamp": "2026-08-22T21:34:25.000Z",
+      "timestamp": "2026-08-22T03:24:55.000Z",
       "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.69,
+      "suspicionScore": 0.5,
       "suspicious": true,
       "suspicionReasons": [
         "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 1056%",
-        "New/unfamiliar recipient",
-        "Unusual transaction hour"
+        "Amount exceeds 30-day average by 7235%"
       ],
       "severity": "high",
       "transactionType": "transfer",
@@ -3159,9 +3364,11 @@
       "blockNumber": null,
       "timestamp": "2026-08-21T14:32:29.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3179,9 +3386,12 @@
       "blockNumber": null,
       "timestamp": "2026-08-19T15:10:15.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3279,9 +3489,11 @@
       "blockNumber": null,
       "timestamp": "2026-08-16T10:45:22.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3299,10 +3511,61 @@
       "blockNumber": null,
       "timestamp": "2026-08-15T11:51:30.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
+      "id": "demo-tx-0280",
+      "txHash": "internal-demo-tx-0280",
+      "fromUserId": "user-012",
+      "toUserId": "user-005",
+      "fromAddress": "0xuser012000000000000000000000000000000000",
+      "toAddress": "0xuser005000000000000000000000000000000000",
+      "amount": 35200,
+      "fee": 35.2,
+      "status": "flagged",
+      "blockNumber": null,
+      "timestamp": "2026-08-14T22:09:20.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.72,
+      "suspicious": true,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "Unusual hour (3:00 AM)",
+        "Amount exceeds 30-day average by 1590%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "high",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
+      "id": "demo-tx-0281",
+      "txHash": "internal-demo-tx-0281",
+      "fromUserId": "user-002",
+      "toUserId": "user-004",
+      "fromAddress": "0xabcdef1234567890abcdef1234567890abcdef12",
+      "toAddress": "0xuser004000000000000000000000000000000000",
+      "amount": 20950,
+      "fee": 20.95,
+      "status": "flagged",
+      "blockNumber": null,
+      "timestamp": "2026-08-14T06:40:35.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.5,
+      "suspicious": true,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "Amount exceeds 30-day average by 2576%"
+      ],
+      "severity": "high",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -3319,9 +3582,11 @@
       "blockNumber": null,
       "timestamp": "2026-08-13T13:57:14.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3339,9 +3604,11 @@
       "blockNumber": null,
       "timestamp": "2026-08-13T02:45:39.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3359,9 +3626,11 @@
       "blockNumber": null,
       "timestamp": "2026-08-12T12:17:23.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3379,9 +3648,11 @@
       "blockNumber": null,
       "timestamp": "2026-08-12T03:30:33.000Z",
       "note": "Groceries and household supplies",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3397,13 +3668,13 @@
       "fee": 44.8,
       "status": "flagged",
       "blockNumber": null,
-      "timestamp": "2026-08-11T13:37:33.000Z",
+      "timestamp": "2026-08-11T14:16:54.000Z",
       "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.68,
+      "suspicionScore": 0.57,
       "suspicious": true,
       "suspicionReasons": [
         "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 572%",
+        "Amount exceeds 30-day average by 5744%",
         "New/unfamiliar recipient"
       ],
       "severity": "high",
@@ -3423,9 +3694,12 @@
       "blockNumber": null,
       "timestamp": "2026-08-11T09:04:25.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3443,34 +3717,12 @@
       "blockNumber": null,
       "timestamp": "2026-08-10T08:04:05.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0281",
-      "txHash": "internal-demo-tx-0281",
-      "fromUserId": "user-002",
-      "toUserId": "user-003",
-      "fromAddress": "0xabcdef1234567890abcdef1234567890abcdef12",
-      "toAddress": "0x9876543210fedcba9876543210fedcba98765432",
-      "amount": 20950,
-      "fee": 20.95,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-08-09T06:46:28.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.8,
-      "suspicious": true,
       "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 789%",
-        "New/unfamiliar recipient"
+        "Moderately large amount"
       ],
-      "severity": "critical",
+      "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -3507,34 +3759,13 @@
       "blockNumber": null,
       "timestamp": "2026-08-06T12:49:37.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0279",
-      "txHash": "internal-demo-tx-0279",
-      "fromUserId": "user-011",
-      "toUserId": "user-004",
-      "fromAddress": "0xuser011000000000000000000000000000000000",
-      "toAddress": "0xuser004000000000000000000000000000000000",
-      "amount": 24600,
-      "fee": 24.6,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-08-06T03:22:47.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.68,
-      "suspicious": true,
       "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 618%",
+        "No transaction history (new user)",
         "New/unfamiliar recipient"
       ],
-      "severity": "high",
+      "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -3591,9 +3822,11 @@
       "blockNumber": null,
       "timestamp": "2026-08-03T03:31:58.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3611,9 +3844,11 @@
       "blockNumber": null,
       "timestamp": "2026-08-02T16:15:49.000Z",
       "note": "School or course fees",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3631,9 +3866,11 @@
       "blockNumber": null,
       "timestamp": "2026-08-02T08:58:29.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3651,9 +3888,11 @@
       "blockNumber": null,
       "timestamp": "2026-08-01T09:57:50.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3671,9 +3910,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-31T10:17:21.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3731,9 +3972,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-29T11:53:19.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3751,9 +3994,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-28T16:24:07.000Z",
       "note": "School or course fees",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3771,9 +4016,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-28T10:49:01.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3811,10 +4058,13 @@
       "blockNumber": null,
       "timestamp": "2026-07-26T13:55:35.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.3,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Large amount (>$5,000)",
+        "Amount exceeds 30-day average by 338%"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -3831,35 +4081,13 @@
       "blockNumber": null,
       "timestamp": "2026-07-26T08:01:58.000Z",
       "note": "Shared utility bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.3,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0278",
-      "txHash": "internal-demo-tx-0278",
-      "fromUserId": "user-010",
-      "toUserId": "user-005",
-      "fromAddress": "0xuser010000000000000000000000000000000000",
-      "toAddress": "0xuser005000000000000000000000000000000000",
-      "amount": 29750,
-      "fee": 29.75,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-07-24T16:32:56.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.61,
-      "suspicious": true,
       "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 926%",
-        "New/unfamiliar recipient",
-        "Unusual transaction hour"
+        "Large amount (>$5,000)",
+        "Amount exceeds 30-day average by 338%"
       ],
-      "severity": "high",
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -3876,9 +4104,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-24T06:25:34.000Z",
       "note": "Household contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3896,9 +4126,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-23T09:10:44.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3956,9 +4188,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-21T08:21:55.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3976,9 +4210,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-21T05:47:39.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -3996,9 +4232,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-19T11:42:22.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4016,9 +4254,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-19T02:49:06.000Z",
       "note": "School or course fees",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4036,9 +4276,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-18T17:08:27.000Z",
       "note": "Groceries and household supplies",
-      "suspicionScore": 0,
+      "suspicionScore": 0.06,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Late night transaction"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4076,9 +4318,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-16T11:35:06.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4096,35 +4340,13 @@
       "blockNumber": null,
       "timestamp": "2026-07-15T04:09:41.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.145,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0276",
-      "txHash": "internal-demo-tx-0276",
-      "fromUserId": "user-008",
-      "toUserId": "user-93b78ac3",
-      "fromAddress": "0xuser008000000000000000000000000000000000",
-      "toAddress": "0x0528372068cccbcb3681c7a9445fb9e1ad8c2276",
-      "amount": 26950,
-      "fee": 26.95,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-07-14T20:09:20.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.72,
-      "suspicious": true,
       "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 625%",
-        "New/unfamiliar recipient",
-        "Unusual transaction hour"
+        "Moderately large amount",
+        "New/unfamiliar recipient"
       ],
-      "severity": "high",
+      "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -4141,9 +4363,13 @@
       "blockNumber": null,
       "timestamp": "2026-07-13T14:03:33.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.295,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount",
+        "Amount exceeds 30-day average by 488%",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4161,9 +4387,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-11T21:19:02.000Z",
       "note": "Shared utility bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.15,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Unusual hour (2:00 AM)"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4181,9 +4409,13 @@
       "blockNumber": null,
       "timestamp": "2026-07-09T17:23:06.000Z",
       "note": "Groceries and household supplies",
-      "suspicionScore": 0,
+      "suspicionScore": 0.285,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount",
+        "Late night transaction",
+        "Amount exceeds 30-day average by 370%"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4201,10 +4433,36 @@
       "blockNumber": null,
       "timestamp": "2026-07-09T14:11:55.000Z",
       "note": "Shared utility bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
+      "id": "demo-tx-0277",
+      "txHash": "internal-demo-tx-0277",
+      "fromUserId": "user-009",
+      "toUserId": "user-004",
+      "fromAddress": "0xuser009000000000000000000000000000000000",
+      "toAddress": "0xuser004000000000000000000000000000000000",
+      "amount": 42100,
+      "fee": 42.1,
+      "status": "flagged",
+      "blockNumber": null,
+      "timestamp": "2026-07-09T12:45:20.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.57,
+      "suspicious": true,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "Amount exceeds 30-day average by 8057%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "high",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -4221,9 +4479,12 @@
       "blockNumber": null,
       "timestamp": "2026-07-09T05:06:44.000Z",
       "note": "Groceries and household supplies",
-      "suspicionScore": 0,
+      "suspicionScore": 0.22,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Large amount (>$5,000)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4241,34 +4502,13 @@
       "blockNumber": null,
       "timestamp": "2026-07-08T15:10:19.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0277",
-      "txHash": "internal-demo-tx-0277",
-      "fromUserId": "user-009",
-      "toUserId": "user-004",
-      "fromAddress": "0xuser009000000000000000000000000000000000",
-      "toAddress": "0xuser004000000000000000000000000000000000",
-      "amount": 42100,
-      "fee": 42.1,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-07-08T13:05:00.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.82,
-      "suspicious": true,
       "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 667%",
+        "No transaction history (new user)",
         "New/unfamiliar recipient"
       ],
-      "severity": "critical",
+      "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -4325,9 +4565,12 @@
       "blockNumber": null,
       "timestamp": "2026-07-06T17:22:02.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.21,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Large amount (>$5,000)",
+        "Late night transaction"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4345,9 +4588,12 @@
       "blockNumber": null,
       "timestamp": "2026-07-06T15:46:03.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.145,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4365,9 +4611,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-06T05:57:05.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4385,9 +4633,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-06T01:56:48.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4413,6 +4663,56 @@
       "chain": "internal"
     },
     {
+      "id": "demo-tx-0276",
+      "txHash": "internal-demo-tx-0276",
+      "fromUserId": "user-008",
+      "toUserId": "user-93b78ac3",
+      "fromAddress": "0xuser008000000000000000000000000000000000",
+      "toAddress": "0x0528372068cccbcb3681c7a9445fb9e1ad8c2276",
+      "amount": 26950,
+      "fee": 26.95,
+      "status": "flagged",
+      "blockNumber": null,
+      "timestamp": "2026-07-04T20:14:53.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.72,
+      "suspicious": true,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "Unusual hour (1:00 AM)",
+        "Amount exceeds 30-day average by 997%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "high",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
+      "id": "demo-tx-0278",
+      "txHash": "internal-demo-tx-0278",
+      "fromUserId": "user-010",
+      "toUserId": "user-005",
+      "fromAddress": "0xuser010000000000000000000000000000000000",
+      "toAddress": "0xuser005000000000000000000000000000000000",
+      "amount": 29750,
+      "fee": 29.75,
+      "status": "flagged",
+      "blockNumber": null,
+      "timestamp": "2026-07-04T17:01:19.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.63,
+      "suspicious": true,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "Late night transaction",
+        "Amount exceeds 30-day average by 2324%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "high",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
       "id": "demo-tx-0247",
       "txHash": "internal-demo-tx-0247",
       "fromUserId": "user-012",
@@ -4425,9 +4725,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-04T02:51:25.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4445,9 +4747,11 @@
       "blockNumber": null,
       "timestamp": "2026-07-02T16:36:52.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.06,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Late night transaction"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4545,9 +4849,12 @@
       "blockNumber": null,
       "timestamp": "2026-06-29T06:00:01.000Z",
       "note": "Household contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4585,9 +4892,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-28T05:55:14.000Z",
       "note": "Household contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4605,10 +4914,14 @@
       "blockNumber": null,
       "timestamp": "2026-06-25T16:02:07.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.47,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Large amount (>$5,000)",
+        "Amount exceeds 30-day average by 639%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -4665,9 +4978,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-25T06:24:46.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4685,9 +5000,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-24T22:34:59.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.15,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Unusual hour (4:00 AM)"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4725,9 +5042,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-24T06:18:36.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.15,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Large amount (>$5,000)"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4745,9 +5064,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-23T07:36:18.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4765,9 +5086,12 @@
       "blockNumber": null,
       "timestamp": "2026-06-23T06:06:24.000Z",
       "note": "Groceries and household supplies",
-      "suspicionScore": 0,
+      "suspicionScore": 0.22,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Amount exceeds 30-day average by 411%",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4785,9 +5109,12 @@
       "blockNumber": null,
       "timestamp": "2026-06-21T16:08:36.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.145,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4805,9 +5132,12 @@
       "blockNumber": null,
       "timestamp": "2026-06-21T14:35:06.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4825,33 +5155,34 @@
       "blockNumber": null,
       "timestamp": "2026-06-21T05:15:50.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
     {
-      "id": "demo-tx-0273",
-      "txHash": "internal-demo-tx-0273",
-      "fromUserId": "user-005",
-      "toUserId": "user-012",
-      "fromAddress": "0xuser005000000000000000000000000000000000",
-      "toAddress": "0xuser012000000000000000000000000000000000",
-      "amount": 38400,
-      "fee": 38.4,
+      "id": "demo-tx-0274",
+      "txHash": "internal-demo-tx-0274",
+      "fromUserId": "user-006",
+      "toUserId": "user-002",
+      "fromAddress": "0xuser006000000000000000000000000000000000",
+      "toAddress": "0xabcdef1234567890abcdef1234567890abcdef12",
+      "amount": 22750,
+      "fee": 22.75,
       "status": "flagged",
       "blockNumber": null,
-      "timestamp": "2026-06-19T17:33:44.000Z",
+      "timestamp": "2026-06-19T04:07:10.000Z",
       "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.66,
+      "suspicionScore": 0.57,
       "suspicious": true,
       "suspicionReasons": [
         "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 1072%",
-        "New/unfamiliar recipient",
-        "Unusual transaction hour"
+        "Amount exceeds 30-day average by 4520%",
+        "New/unfamiliar recipient"
       ],
       "severity": "high",
       "transactionType": "transfer",
@@ -4870,10 +5201,36 @@
       "blockNumber": null,
       "timestamp": "2026-06-19T02:46:44.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
+      "id": "demo-tx-0275",
+      "txHash": "internal-demo-tx-0275",
+      "fromUserId": "user-007",
+      "toUserId": "user-003",
+      "fromAddress": "0xuser007000000000000000000000000000000000",
+      "toAddress": "0x9876543210fedcba9876543210fedcba98765432",
+      "amount": 31800,
+      "fee": 31.8,
+      "status": "flagged",
+      "blockNumber": null,
+      "timestamp": "2026-06-18T11:00:41.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.57,
+      "suspicious": true,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "Amount exceeds 30-day average by 1645%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "high",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -4890,9 +5247,13 @@
       "blockNumber": null,
       "timestamp": "2026-06-18T07:59:45.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.195,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount",
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4910,9 +5271,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-18T07:00:48.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -4998,6 +5361,31 @@
       "chain": "internal"
     },
     {
+      "id": "demo-tx-0273",
+      "txHash": "internal-demo-tx-0273",
+      "fromUserId": "user-005",
+      "toUserId": "user-012",
+      "fromAddress": "0xuser005000000000000000000000000000000000",
+      "toAddress": "0xuser012000000000000000000000000000000000",
+      "amount": 38400,
+      "fee": 38.4,
+      "status": "flagged",
+      "blockNumber": null,
+      "timestamp": "2026-06-14T17:58:20.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.63,
+      "suspicious": true,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "Late night transaction",
+        "Amount exceeds 30-day average by 3606%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "high",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
       "id": "demo-tx-0207",
       "txHash": "internal-demo-tx-0207",
       "fromUserId": "user-010",
@@ -5030,9 +5418,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-14T08:27:45.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5050,9 +5440,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-13T06:23:25.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5070,9 +5462,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-12T05:46:06.000Z",
       "note": "School or course fees",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5090,9 +5484,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-10T11:14:26.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5110,34 +5506,12 @@
       "blockNumber": null,
       "timestamp": "2026-06-10T01:38:46.000Z",
       "note": "Household contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0274",
-      "txHash": "internal-demo-tx-0274",
-      "fromUserId": "user-006",
-      "toUserId": "user-002",
-      "fromAddress": "0xuser006000000000000000000000000000000000",
-      "toAddress": "0xabcdef1234567890abcdef1234567890abcdef12",
-      "amount": 22750,
-      "fee": 22.75,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-06-09T03:50:02.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.68,
-      "suspicious": true,
       "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 805%",
         "New/unfamiliar recipient"
       ],
-      "severity": "high",
+      "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -5154,34 +5528,13 @@
       "blockNumber": null,
       "timestamp": "2026-06-08T11:38:04.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0275",
-      "txHash": "internal-demo-tx-0275",
-      "fromUserId": "user-007",
-      "toUserId": "user-003",
-      "fromAddress": "0xuser007000000000000000000000000000000000",
-      "toAddress": "0x9876543210fedcba9876543210fedcba98765432",
-      "amount": 31800,
-      "fee": 31.8,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-06-08T11:17:54.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.72,
-      "suspicious": true,
       "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 1095%",
+        "No transaction history (new user)",
         "New/unfamiliar recipient"
       ],
-      "severity": "high",
+      "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -5198,9 +5551,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-08T04:52:05.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5258,9 +5613,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-04T22:02:00.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.15,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Unusual hour (3:00 AM)"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5278,9 +5635,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-03T14:08:28.000Z",
       "note": "Shared utility bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5298,9 +5657,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-03T08:08:48.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5338,9 +5699,11 @@
       "blockNumber": null,
       "timestamp": "2026-06-01T18:05:12.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.06,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Late night transaction"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5358,9 +5721,13 @@
       "blockNumber": null,
       "timestamp": "2026-06-01T14:06:50.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.195,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount",
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5398,9 +5765,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-31T06:14:43.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5418,9 +5787,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-30T11:50:26.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5438,9 +5809,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-29T17:26:57.000Z",
       "note": "Shared utility bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.06,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Late night transaction"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5458,9 +5831,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-29T07:56:21.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5538,9 +5913,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-28T03:18:40.000Z",
       "note": "Shared utility bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5558,9 +5935,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-28T03:05:28.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5578,9 +5957,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-27T07:29:03.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5598,9 +5979,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-27T03:33:46.000Z",
       "note": "Shopping contribution",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5626,6 +6009,30 @@
       "chain": "internal"
     },
     {
+      "id": "demo-tx-0272",
+      "txHash": "internal-demo-tx-0272",
+      "fromUserId": "user-004",
+      "toUserId": "user-011",
+      "fromAddress": "0xuser004000000000000000000000000000000000",
+      "toAddress": "0xuser011000000000000000000000000000000000",
+      "amount": 24100,
+      "fee": 24.1,
+      "status": "confirmed",
+      "blockNumber": null,
+      "timestamp": "2026-05-24T14:53:07.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.37,
+      "suspicious": false,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "medium",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
       "id": "demo-tx-0011",
       "txHash": "internal-demo-tx-0011",
       "fromUserId": "user-002",
@@ -5638,9 +6045,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-23T09:31:32.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5658,9 +6067,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-21T08:17:15.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5678,9 +6089,12 @@
       "blockNumber": null,
       "timestamp": "2026-05-20T14:51:21.000Z",
       "note": "Groceries and household supplies",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5698,34 +6112,12 @@
       "blockNumber": null,
       "timestamp": "2026-05-20T03:55:43.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0272",
-      "txHash": "internal-demo-tx-0272",
-      "fromUserId": "user-004",
-      "toUserId": "user-011",
-      "fromAddress": "0xuser004000000000000000000000000000000000",
-      "toAddress": "0xuser011000000000000000000000000000000000",
-      "amount": 24100,
-      "fee": 24.1,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-05-19T15:07:10.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.74,
-      "suspicious": true,
       "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 886%",
         "New/unfamiliar recipient"
       ],
-      "severity": "high",
+      "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -5762,9 +6154,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-16T12:26:17.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5782,10 +6176,39 @@
       "blockNumber": null,
       "timestamp": "2026-05-15T17:57:52.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.455,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Moderately large amount",
+        "Late night transaction",
+        "Amount exceeds 30-day average by 782%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "medium",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
+      "id": "demo-tx-0271",
+      "txHash": "internal-demo-tx-0271",
+      "fromUserId": "user-93b78ac3",
+      "toUserId": "user-010",
+      "fromAddress": "0x0528372068cccbcb3681c7a9445fb9e1ad8c2276",
+      "toAddress": "0xuser010000000000000000000000000000000000",
+      "amount": 33750,
+      "fee": 33.75,
+      "status": "flagged",
+      "blockNumber": null,
+      "timestamp": "2026-05-15T09:26:25.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.57,
+      "suspicious": true,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "Amount exceeds 30-day average by 1538%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "high",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -5802,10 +6225,36 @@
       "blockNumber": null,
       "timestamp": "2026-05-15T04:40:29.000Z",
       "note": "Travel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
+      "transactionType": "transfer",
+      "chain": "internal"
+    },
+    {
+      "id": "demo-tx-0270",
+      "txHash": "internal-demo-tx-0270",
+      "fromUserId": "user-003",
+      "toUserId": "user-009",
+      "fromAddress": "0x9876543210fedcba9876543210fedcba98765432",
+      "toAddress": "0xuser009000000000000000000000000000000000",
+      "amount": 26350,
+      "fee": 26.35,
+      "status": "confirmed",
+      "blockNumber": null,
+      "timestamp": "2026-05-14T05:10:17.000Z",
+      "note": "High-value transfer flagged for review",
+      "suspicionScore": 0.37,
+      "suspicious": false,
+      "suspicionReasons": [
+        "Extremely large amount (>$20,000)",
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -5822,34 +6271,13 @@
       "blockNumber": null,
       "timestamp": "2026-05-13T13:04:32.000Z",
       "note": "Medical expense",
-      "suspicionScore": 0,
+      "suspicionScore": 0.325,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0271",
-      "txHash": "internal-demo-tx-0271",
-      "fromUserId": "user-93b78ac3",
-      "toUserId": "user-010",
-      "fromAddress": "0x0528372068cccbcb3681c7a9445fb9e1ad8c2276",
-      "toAddress": "0xuser010000000000000000000000000000000000",
-      "amount": 33750,
-      "fee": 33.75,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-05-13T08:37:28.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.69,
-      "suspicious": true,
       "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 765%",
-        "New/unfamiliar recipient"
+        "Moderately large amount",
+        "Amount exceeds 30-day average by 1192%"
       ],
-      "severity": "high",
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -5866,9 +6294,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-13T05:50:40.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.075,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "Moderately large amount"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5886,13 +6316,13 @@
       "blockNumber": null,
       "timestamp": "2026-05-12T21:05:45.000Z",
       "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.79,
+      "suspicionScore": 0.72,
       "suspicious": true,
       "suspicionReasons": [
         "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 758%",
-        "New/unfamiliar recipient",
-        "Unusual transaction hour"
+        "Unusual hour (2:00 AM)",
+        "Amount exceeds 30-day average by 2158%",
+        "New/unfamiliar recipient"
       ],
       "severity": "high",
       "transactionType": "transfer",
@@ -5911,9 +6341,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-12T12:22:11.000Z",
       "note": "Groceries and household supplies",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5931,9 +6363,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-11T14:50:13.000Z",
       "note": "Groceries and household supplies",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -5951,10 +6385,14 @@
       "blockNumber": null,
       "timestamp": "2026-05-11T02:54:02.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.395,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
+      "suspicionReasons": [
+        "Moderately large amount",
+        "Amount exceeds 30-day average by 1729%",
+        "New/unfamiliar recipient"
+      ],
+      "severity": "medium",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -5971,34 +6409,13 @@
       "blockNumber": null,
       "timestamp": "2026-05-10T06:55:39.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
-      "severity": "low",
-      "transactionType": "transfer",
-      "chain": "internal"
-    },
-    {
-      "id": "demo-tx-0270",
-      "txHash": "internal-demo-tx-0270",
-      "fromUserId": "user-003",
-      "toUserId": "user-009",
-      "fromAddress": "0x9876543210fedcba9876543210fedcba98765432",
-      "toAddress": "0xuser009000000000000000000000000000000000",
-      "amount": 26350,
-      "fee": 26.35,
-      "status": "flagged",
-      "blockNumber": null,
-      "timestamp": "2026-05-10T04:58:56.000Z",
-      "note": "High-value transfer flagged for review",
-      "suspicionScore": 0.85,
-      "suspicious": true,
       "suspicionReasons": [
-        "Extremely large amount (>$20,000)",
-        "Amount exceeds sender baseline by 736%",
+        "No transaction history (new user)",
         "New/unfamiliar recipient"
       ],
-      "severity": "critical",
+      "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
     },
@@ -6015,9 +6432,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-07T14:53:43.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -6035,9 +6454,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-06T12:47:20.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -6055,9 +6476,12 @@
       "blockNumber": null,
       "timestamp": "2026-05-05T15:58:11.000Z",
       "note": "Dinner split",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -6075,9 +6499,11 @@
       "blockNumber": null,
       "timestamp": "2026-05-05T15:01:45.000Z",
       "note": "Fuel expenses",
-      "suspicionScore": 0,
+      "suspicionScore": 0.07,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -6095,9 +6521,12 @@
       "blockNumber": null,
       "timestamp": "2026-05-05T12:15:06.000Z",
       "note": "Subscription payment",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -6115,9 +6544,12 @@
       "blockNumber": null,
       "timestamp": "2026-05-05T07:38:15.000Z",
       "note": "Shared utility bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -6135,9 +6567,12 @@
       "blockNumber": null,
       "timestamp": "2026-05-04T15:03:48.000Z",
       "note": "School or course fees",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -6155,9 +6590,12 @@
       "blockNumber": null,
       "timestamp": "2026-05-02T04:38:28.000Z",
       "note": "Mobile and internet bill",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -6175,9 +6613,12 @@
       "blockNumber": null,
       "timestamp": "2026-05-01T15:19:19.000Z",
       "note": "Personal transfer",
-      "suspicionScore": 0,
+      "suspicionScore": 0.12,
       "suspicious": false,
-      "suspicionReasons": [],
+      "suspicionReasons": [
+        "No transaction history (new user)",
+        "New/unfamiliar recipient"
+      ],
       "severity": "low",
       "transactionType": "transfer",
       "chain": "internal"
@@ -6190,7 +6631,7 @@
       "severity": "high",
       "transactionId": "demo-tx-0269",
       "userId": "user-002",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 758%, New/unfamiliar recipient, Unusual transaction hour",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Unusual hour (2:00 AM), Amount exceeds 30-day average by 2158%, New/unfamiliar recipient",
       "timestamp": "2026-05-12T21:05:45.000Z",
       "resolved": false,
       "resolvedBy": null,
@@ -6199,11 +6640,11 @@
     {
       "id": "demo-alert-002",
       "type": "suspicious_transaction",
-      "severity": "critical",
-      "transactionId": "demo-tx-0270",
-      "userId": "user-003",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 736%, New/unfamiliar recipient",
-      "timestamp": "2026-05-10T04:58:56.000Z",
+      "severity": "high",
+      "transactionId": "demo-tx-0271",
+      "userId": "user-93b78ac3",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds 30-day average by 1538%, New/unfamiliar recipient",
+      "timestamp": "2026-05-15T09:26:25.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6212,10 +6653,10 @@
       "id": "demo-alert-003",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0271",
-      "userId": "user-93b78ac3",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 765%, New/unfamiliar recipient",
-      "timestamp": "2026-05-13T08:37:28.000Z",
+      "transactionId": "demo-tx-0273",
+      "userId": "user-005",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Late night transaction, Amount exceeds 30-day average by 3606%, New/unfamiliar recipient",
+      "timestamp": "2026-06-14T17:58:20.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6224,10 +6665,10 @@
       "id": "demo-alert-004",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0272",
-      "userId": "user-004",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 886%, New/unfamiliar recipient",
-      "timestamp": "2026-05-19T15:07:10.000Z",
+      "transactionId": "demo-tx-0275",
+      "userId": "user-007",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds 30-day average by 1645%, New/unfamiliar recipient",
+      "timestamp": "2026-06-18T11:00:41.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6236,10 +6677,10 @@
       "id": "demo-alert-005",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0273",
-      "userId": "user-005",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 1072%, New/unfamiliar recipient, Unusual transaction hour",
-      "timestamp": "2026-06-19T17:33:44.000Z",
+      "transactionId": "demo-tx-0274",
+      "userId": "user-006",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds 30-day average by 4520%, New/unfamiliar recipient",
+      "timestamp": "2026-06-19T04:07:10.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6248,10 +6689,10 @@
       "id": "demo-alert-006",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0274",
-      "userId": "user-006",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 805%, New/unfamiliar recipient",
-      "timestamp": "2026-06-09T03:50:02.000Z",
+      "transactionId": "demo-tx-0278",
+      "userId": "user-010",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Late night transaction, Amount exceeds 30-day average by 2324%, New/unfamiliar recipient",
+      "timestamp": "2026-07-04T17:01:19.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6260,10 +6701,10 @@
       "id": "demo-alert-007",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0275",
-      "userId": "user-007",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 1095%, New/unfamiliar recipient",
-      "timestamp": "2026-06-08T11:17:54.000Z",
+      "transactionId": "demo-tx-0276",
+      "userId": "user-008",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Unusual hour (1:00 AM), Amount exceeds 30-day average by 997%, New/unfamiliar recipient",
+      "timestamp": "2026-07-04T20:14:53.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6272,10 +6713,10 @@
       "id": "demo-alert-008",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0276",
-      "userId": "user-008",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 625%, New/unfamiliar recipient, Unusual transaction hour",
-      "timestamp": "2026-07-14T20:09:20.000Z",
+      "transactionId": "demo-tx-0277",
+      "userId": "user-009",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds 30-day average by 8057%, New/unfamiliar recipient",
+      "timestamp": "2026-07-09T12:45:20.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6283,11 +6724,11 @@
     {
       "id": "demo-alert-009",
       "type": "suspicious_transaction",
-      "severity": "critical",
-      "transactionId": "demo-tx-0277",
-      "userId": "user-009",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 667%, New/unfamiliar recipient",
-      "timestamp": "2026-07-08T13:05:00.000Z",
+      "severity": "high",
+      "transactionId": "demo-tx-0282",
+      "userId": "user-003",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds 30-day average by 5744%, New/unfamiliar recipient",
+      "timestamp": "2026-08-11T14:16:54.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6296,10 +6737,10 @@
       "id": "demo-alert-010",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0278",
-      "userId": "user-010",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 926%, New/unfamiliar recipient, Unusual transaction hour",
-      "timestamp": "2026-07-24T16:32:56.000Z",
+      "transactionId": "demo-tx-0281",
+      "userId": "user-002",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds 30-day average by 2576%",
+      "timestamp": "2026-08-14T06:40:35.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6308,10 +6749,10 @@
       "id": "demo-alert-011",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0279",
-      "userId": "user-011",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 618%, New/unfamiliar recipient",
-      "timestamp": "2026-08-06T03:22:47.000Z",
+      "transactionId": "demo-tx-0280",
+      "userId": "user-012",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Unusual hour (3:00 AM), Amount exceeds 30-day average by 1590%, New/unfamiliar recipient",
+      "timestamp": "2026-08-14T22:09:20.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6320,10 +6761,10 @@
       "id": "demo-alert-012",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0280",
-      "userId": "user-012",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 1056%, New/unfamiliar recipient, Unusual transaction hour",
-      "timestamp": "2026-08-22T21:34:25.000Z",
+      "transactionId": "demo-tx-0279",
+      "userId": "user-011",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds 30-day average by 7235%",
+      "timestamp": "2026-08-22T03:24:55.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6331,11 +6772,11 @@
     {
       "id": "demo-alert-013",
       "type": "suspicious_transaction",
-      "severity": "critical",
-      "transactionId": "demo-tx-0281",
-      "userId": "user-002",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 789%, New/unfamiliar recipient",
-      "timestamp": "2026-08-09T06:46:28.000Z",
+      "severity": "high",
+      "transactionId": "demo-tx-0284",
+      "userId": "user-004",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds 30-day average by 2819%, New/unfamiliar recipient",
+      "timestamp": "2026-09-06T10:22:47.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6344,10 +6785,10 @@
       "id": "demo-alert-014",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0282",
-      "userId": "user-003",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 572%, New/unfamiliar recipient",
-      "timestamp": "2026-08-11T13:37:33.000Z",
+      "transactionId": "demo-tx-0285",
+      "userId": "user-005",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds 30-day average by 720%, New/unfamiliar recipient",
+      "timestamp": "2026-09-11T16:23:51.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6358,8 +6799,8 @@
       "severity": "high",
       "transactionId": "demo-tx-0283",
       "userId": "user-93b78ac3",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 868%, New/unfamiliar recipient, Unusual transaction hour",
-      "timestamp": "2026-09-05T19:07:09.000Z",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Unusual hour (0:00 AM), No transaction history (new user), New/unfamiliar recipient",
+      "timestamp": "2026-09-24T19:11:04.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6368,10 +6809,10 @@
       "id": "demo-alert-016",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0284",
-      "userId": "user-004",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 886%, New/unfamiliar recipient",
-      "timestamp": "2026-09-22T09:50:51.000Z",
+      "transactionId": "demo-tx-0287",
+      "userId": "user-007",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds 30-day average by 32500%, New/unfamiliar recipient",
+      "timestamp": "2026-10-09T05:46:28.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6380,10 +6821,10 @@
       "id": "demo-alert-017",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0285",
-      "userId": "user-005",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 540%, New/unfamiliar recipient",
-      "timestamp": "2026-09-13T16:07:44.000Z",
+      "transactionId": "demo-tx-0286",
+      "userId": "user-006",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Unusual hour (5:00 AM), Amount exceeds 30-day average by 1796%",
+      "timestamp": "2026-10-13T00:22:19.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null
@@ -6392,34 +6833,10 @@
       "id": "demo-alert-018",
       "type": "suspicious_transaction",
       "severity": "high",
-      "transactionId": "demo-tx-0286",
-      "userId": "user-006",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 897%, New/unfamiliar recipient, Unusual transaction hour",
-      "timestamp": "2026-10-19T23:59:32.000Z",
-      "resolved": false,
-      "resolvedBy": null,
-      "resolvedAt": null
-    },
-    {
-      "id": "demo-alert-019",
-      "type": "suspicious_transaction",
-      "severity": "high",
-      "transactionId": "demo-tx-0287",
-      "userId": "user-007",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 793%, New/unfamiliar recipient",
-      "timestamp": "2026-10-11T06:21:37.000Z",
-      "resolved": false,
-      "resolvedBy": null,
-      "resolvedAt": null
-    },
-    {
-      "id": "demo-alert-020",
-      "type": "suspicious_transaction",
-      "severity": "high",
       "transactionId": "demo-tx-0288",
       "userId": "user-008",
-      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds sender baseline by 717%, New/unfamiliar recipient",
-      "timestamp": "2026-10-22T12:21:47.000Z",
+      "message": "Synthetic historical alert: Extremely large amount (>$20,000), Amount exceeds 30-day average by 1183%, New/unfamiliar recipient",
+      "timestamp": "2026-10-20T11:30:18.000Z",
       "resolved": false,
       "resolvedBy": null,
       "resolvedAt": null

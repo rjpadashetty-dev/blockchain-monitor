@@ -123,18 +123,15 @@ router.post('/admin/reseed-synthetic-dataset', requireUser, requireAdmin, async 
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
-    await client.query('DELETE FROM alerts');
-    await client.query('DELETE FROM transactions');
+    await client.query(`DELETE FROM alerts
+      WHERE transaction_id IN (SELECT id FROM transactions WHERE id LIKE 'demo-tx-%')`);
+    await client.query("DELETE FROM transactions WHERE id LIKE 'demo-tx-%'");
 
     for (const user of users) {
       await client.query(`INSERT INTO users
         (id, username, email, password, role, full_name, first_name, surname, gender, wallet_address, user_code, balance, status, created_at, last_login, phone, department, transfer_blocked, daily_limit, monthly_limit)
         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)
-        ON CONFLICT (id) DO UPDATE SET username=EXCLUDED.username,email=EXCLUDED.email,password=EXCLUDED.password,role=EXCLUDED.role,
-          full_name=EXCLUDED.full_name,first_name=EXCLUDED.first_name,surname=EXCLUDED.surname,gender=EXCLUDED.gender,
-          wallet_address=EXCLUDED.wallet_address,user_code=EXCLUDED.user_code,balance=EXCLUDED.balance,status=EXCLUDED.status,
-          created_at=EXCLUDED.created_at,last_login=EXCLUDED.last_login,phone=EXCLUDED.phone,department=EXCLUDED.department,
-          transfer_blocked=EXCLUDED.transfer_blocked,daily_limit=EXCLUDED.daily_limit,monthly_limit=EXCLUDED.monthly_limit`,
+        ON CONFLICT (id) DO NOTHING`,
         [user.id, user.username, user.email, user.password, user.role, user.fullName,
           user.firstName || String(user.fullName || user.username).split(/\s+/)[0], user.surname || '', user.gender || '',
           user.walletAddress, user.userCode || `${user.username}-${user.id.slice(-6)}`, user.balance || 0,
